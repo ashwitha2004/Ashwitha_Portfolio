@@ -31,7 +31,7 @@ export const heroContent = {
   // Rotating roles for the typed line under the headline.
   roles: [
     "AI Full Stack Developer",
-    "RAG & LLM Systems Engineer",
+    "Full Stack Web Developer",
     "FastAPI + React Builder",
     "Turning ideas into shipped software",
   ],
