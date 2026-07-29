@@ -1,5 +1,5 @@
 import React from 'react';
-import { projects, socialLinks } from '../data/portfolioData';
+import { projects, socialLinks, sectionCopy } from '../data/portfolioData';
 
 const GitHubIcon = () => (
   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -127,14 +127,19 @@ const Projects = () => {
         
         {/* Header */}
         <div data-aos="fade-up" className="mb-16 md:mb-20">
-          <div className="inline-block border border-white/20 rounded-full px-5 py-1.5 text-sm text-white/60 font-bold mb-8 shadow-sm bg-white/5 backdrop-blur-sm">
-            Featured Projects
+          <div className="inline-flex items-center gap-2 border border-white/20 rounded-full px-5 py-1.5 text-sm text-white/60 font-bold mb-8 shadow-sm bg-white/5 backdrop-blur-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff2a2a] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff2a2a]" />
+            </span>
+            {sectionCopy.projects.badge}
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 tracking-tight">
-            Work that speaks <br className="hidden md:block" />for itself
+            {sectionCopy.projects.heading} <br className="hidden md:block" />
+            <span className="text-sheen">{sectionCopy.projects.headingBreak}</span>
           </h2>
           <p className="text-white/50 text-base md:text-lg max-w-lg font-medium leading-relaxed">
-            A selection of projects that showcase my expertise in full-stack development and modern architecture.
+            {sectionCopy.projects.description}
           </p>
         </div>
 

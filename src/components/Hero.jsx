@@ -1,10 +1,56 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import heroImage from '../assets/hero/ashwitha-hero.png';
 import { heroContent, personalInfo, socialLinks } from '../data/portfolioData';
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Types a role out, holds it, deletes it, moves to the next.
+const useTypedRoles = (roles, { typeMs = 55, deleteMs = 28, holdMs = 1900 } = {}) => {
+  // Seeded lazily so reduced-motion users get the final string on first paint,
+  // without a setState-in-effect cascade.
+  const [text, setText] = useState(() =>
+    prefersReducedMotion() && roles?.length ? roles[0] : ''
+  );
+  const indexRef = useRef(0);
+  const timer = useRef(null);
+
+  useEffect(() => {
+    if (!roles?.length || prefersReducedMotion()) return;
+
+    let charCount = 0;
+    let deleting = false;
+
+    const tick = () => {
+      const current = roles[indexRef.current];
+      charCount += deleting ? -1 : 1;
+      setText(current.slice(0, charCount));
+
+      let delay = deleting ? deleteMs : typeMs;
+      if (!deleting && charCount === current.length) {
+        deleting = true;
+        delay = holdMs;
+      } else if (deleting && charCount === 0) {
+        deleting = false;
+        indexRef.current = (indexRef.current + 1) % roles.length;
+        delay = 420;
+      }
+      timer.current = setTimeout(tick, delay);
+    };
+
+    timer.current = setTimeout(tick, 700);
+    return () => clearTimeout(timer.current);
+  }, [roles, typeMs, deleteMs, holdMs]);
+
+  return text;
+};
+
 const Hero = () => {
+  const typedRole = useTypedRoles(heroContent.roles);
+
   useEffect(() => {
     AOS.init({
       duration: 1000,
@@ -14,7 +60,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-black">
+    <section id="home" className="relative w-full h-screen overflow-hidden bg-black">
       {/* Background Avatar Image */}
       <img
         src={heroImage}
@@ -72,11 +118,24 @@ const Hero = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 
+          <h1
             data-aos="fade-up"
             className="text-white text-3xl md:text-5xl font-bold mb-4 tracking-tight"
           >
-            {heroContent.greeting}, <br /> <span className="text-transparent [-webkit-text-stroke:1.5px_white]">{heroContent.titleHighlight}</span>
+            <span className="text-sheen">{heroContent.greeting},</span>
+            <br />
+            {/* Reserved height keeps the buttons from shifting as the role types */}
+            <span className="block min-h-[2.4em] md:min-h-[1.25em]">
+              <span className="text-transparent [-webkit-text-stroke:1.5px_white]">
+                {typedRole}
+              </span>
+              <span
+                className="caret ml-1 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] bg-[#ff2a2a] align-middle"
+                aria-hidden="true"
+              />
+            </span>
+            {/* Screen readers get the stable title, not the animation */}
+            <span className="sr-only">{heroContent.titleHighlight}</span>
           </h1>
 
           {/* Subheading */}

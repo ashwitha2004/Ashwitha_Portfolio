@@ -1,5 +1,5 @@
 import React from 'react';
-import { internshipsList } from '../data/portfolioData';
+import { internshipsList, sectionCopy } from '../data/portfolioData';
 
 const InternshipCard = ({ intern, index }) => (
   <div 
@@ -53,7 +53,7 @@ const InternshipCard = ({ intern, index }) => (
 
 const Internships = () => {
   return (
-    <section className="bg-[#ff2a2a] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+    <section id="experience" className="bg-[#ff2a2a] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans">
       
       {/* Torn paper divider at top */}
       <div className="absolute top-0 left-0 w-full pointer-events-none z-10 transform -translate-y-[1px] rotate-180">
@@ -67,10 +67,10 @@ const Internships = () => {
         {/* Header */}
         <div data-aos="fade-up" className="mb-16 md:mb-20 text-center">
           <h2 className="text-4xl md:text-5xl font-black text-black mb-4 tracking-tight uppercase">
-            Work Experience
+            {sectionCopy.experience.heading}
           </h2>
-          <p className="text-red-100 text-base md:text-lg font-semibold max-w-lg mx-auto">
-            Real production engineering roles where I shipped AI systems and full-stack platforms.
+          <p className="text-red-50 text-base md:text-lg font-semibold max-w-xl mx-auto">
+            {sectionCopy.experience.description}
           </p>
         </div>
 

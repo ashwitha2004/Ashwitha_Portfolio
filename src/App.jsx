@@ -11,14 +11,20 @@ import Certificates from './components/Certificates'
 import SoftSkills from './components/SoftSkills'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import CommandPalette from './components/CommandPalette'
+import ScrollProgress from './components/ScrollProgress'
+import TechMarquee from './components/TechMarquee'
 
 function App() {
   return (
     <>
       <Preloader />
+      <ScrollProgress />
+      <CommandPalette />
       <Navbar />
       <Hero />
       <About />
+      <TechMarquee />
       <TechnicalSkills />
       <Services />
       <Projects />
