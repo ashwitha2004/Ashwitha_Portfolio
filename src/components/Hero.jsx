@@ -186,11 +186,13 @@ const Hero = () => {
         <div
           data-aos="fade-up"
           data-aos-delay="300"
-          className="pointer-events-none relative mt-12 flex w-full items-end justify-center md:absolute md:bottom-0 md:right-0 md:mt-0 md:h-full md:w-[46%] md:px-12 lg:w-[42%]"
+          className="pointer-events-none relative mt-8 flex w-full items-end justify-center md:absolute md:bottom-[9%] md:right-0 md:mt-0 md:h-full md:w-[46%] md:px-12 lg:w-[42%]"
         >
-          <div className="relative flex w-full items-end justify-center">
-            <span className="absolute inset-x-[14%] bottom-0 -z-10 h-[62%] bg-accent/20" />
-            <span className="absolute inset-x-0 bottom-0 -z-10 h-px bg-paper/20" />
+          {/* Sized to the image, not the column, so the plate sits behind her
+              rather than jutting out to one side. */}
+          <div className="relative flex items-end justify-center">
+            <span className="absolute inset-x-[10%] bottom-0 -z-10 h-[58%] bg-accent/20" />
+            <span className="absolute -inset-x-[6%] bottom-0 -z-10 h-px bg-paper/20" />
             <img
               src={heroPortrait}
               alt="Kavvam Ashwitha — AI Full Stack Developer"
