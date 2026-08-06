@@ -36,6 +36,7 @@ const SECTIONS = [
   { id: 'process', label: 'How I Work', keywords: 'process approach method research design develop deploy' },
   { id: 'projects', label: 'Projects', keywords: 'work portfolio builds apps case studies' },
   { id: 'experience', label: 'Work Experience', keywords: 'jobs internships employment career history' },
+  { id: 'education', label: 'Education', keywords: 'degree btech college cgpa cmr university study' },
   { id: 'certificates', label: 'Certifications', keywords: 'credentials courses aws oracle certificates' },
   { id: 'strengths', label: 'Strengths', keywords: 'soft skills qualities traits' },
   { id: 'contact', label: 'Contact', keywords: 'hire email reach message get in touch' },
@@ -296,11 +297,11 @@ const CommandPalette = () => {
         type="button"
         onClick={open}
         aria-label="Open command palette"
-        className="fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-2.5 text-white backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-all duration-300 hover:bg-black hover:border-white/40 hover:scale-105"
+        className="fixed bottom-5 right-5 z-[90] flex items-center gap-2 border border-paper/25 bg-ink/90 px-4 py-2.5 text-paper backdrop-blur-md transition-colors duration-300 hover:border-paper/60"
       >
         <Icon path={ICONS.search} className="w-4 h-4" />
-        <span className="text-xs font-bold tracking-wide">Search</span>
-        <kbd className="hidden sm:inline-block rounded border border-white/25 bg-white/10 px-1.5 py-0.5 font-mono text-[0.6rem] font-bold">
+        <span className="text-[0.72rem] font-semibold tracking-wide">Search</span>
+        <kbd className="hidden sm:inline-block border border-paper/25 px-1.5 py-0.5 font-mono text-[0.6rem]">
           ⌘K
         </kbd>
       </button>
@@ -314,15 +315,15 @@ const CommandPalette = () => {
         >
           {/* Backdrop */}
           <div
-            className="palette-backdrop absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="palette-backdrop absolute inset-0 bg-ink/75 backdrop-blur-sm"
             onClick={close}
           />
 
           {/* Panel */}
-          <div className="palette-panel relative w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#111111]/95 shadow-[0_30px_80px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+          <div className="palette-panel relative w-full max-w-xl overflow-hidden border border-rule bg-paper shadow-[0_30px_80px_rgba(20,17,15,0.35)]">
             {/* Search input */}
-            <div className="flex items-center gap-3 border-b border-white/10 px-4">
-              <Icon path={ICONS.search} className="w-5 h-5 shrink-0 text-white/40" />
+            <div className="flex items-center gap-3 border-b border-rule px-4">
+              <Icon path={ICONS.search} className="w-5 h-5 shrink-0 text-ink-mute" />
               <input
                 ref={inputRef}
                 value={query}
@@ -335,12 +336,12 @@ const CommandPalette = () => {
                 onKeyDown={onInputKeyDown}
                 placeholder="Search sections, projects, certifications…"
                 aria-label="Search commands"
-                className="w-full bg-transparent py-4 text-[0.95rem] font-medium text-white placeholder-white/35 outline-none"
+                className="w-full bg-transparent py-4 text-[0.95rem] text-ink placeholder-ink-mute outline-none"
               />
               <button
                 type="button"
                 onClick={close}
-                className="shrink-0 rounded border border-white/20 px-1.5 py-0.5 font-mono text-[0.6rem] font-bold text-white/50 transition-colors hover:text-white"
+                className="shrink-0 border border-rule px-1.5 py-0.5 font-mono text-[0.6rem] text-ink-mute transition-colors hover:text-ink"
               >
                 ESC
               </button>
@@ -349,13 +350,13 @@ const CommandPalette = () => {
             {/* Results */}
             <div ref={listRef} className="max-h-[52vh] overflow-y-auto overscroll-contain py-2">
               {results.length === 0 ? (
-                <p className="px-4 py-10 text-center text-sm font-medium text-white/40">
+                <p className="px-4 py-10 text-center text-sm text-ink-mute">
                   No matches for “{query}”
                 </p>
               ) : (
                 grouped.map((group) => (
                   <div key={group.name} className="mb-1">
-                    <p className="px-4 py-1.5 text-[0.62rem] font-black uppercase tracking-widest text-white/30">
+                    <p className="eyebrow px-4 py-1.5 text-ink-mute">
                       {group.name}
                     </p>
                     {group.items.map(({ cmd, flatIndex }) => {
@@ -368,27 +369,27 @@ const CommandPalette = () => {
                           onClick={() => runCommand(cmd)}
                           onMouseMove={() => setActiveIndex(flatIndex)}
                           className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors duration-100 ${
-                            isActive ? 'bg-[#ff2a2a]' : 'hover:bg-white/5'
+                            isActive ? 'bg-accent' : 'hover:bg-paper-alt'
                           }`}
                         >
                           <Icon
                             path={cmd.icon}
-                            className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-white/40'}`}
+                            className={`w-4 h-4 shrink-0 ${isActive ? 'text-paper' : 'text-ink-mute'}`}
                           />
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-bold text-white">
+                            <span className={`block truncate text-sm font-semibold ${isActive ? 'text-paper' : 'text-ink'}`}>
                               {cmd.title}
                             </span>
                             <span
-                              className={`block truncate text-[0.7rem] font-semibold ${
-                                isActive ? 'text-white/70' : 'text-white/35'
+                              className={`block truncate text-[0.7rem] ${
+                                isActive ? 'text-paper/70' : 'text-ink-mute'
                               }`}
                             >
                               {cmd.subtitle}
                             </span>
                           </span>
                           {isActive && (
-                            <kbd className="hidden shrink-0 rounded border border-white/40 px-1.5 py-0.5 font-mono text-[0.6rem] font-bold text-white sm:inline-block">
+                            <kbd className="hidden shrink-0 border border-paper/50 px-1.5 py-0.5 font-mono text-[0.6rem] text-paper sm:inline-block">
                               ↵
                             </kbd>
                           )}
@@ -401,21 +402,21 @@ const CommandPalette = () => {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-4 py-2.5">
-              <span className="text-[0.65rem] font-semibold text-white/35">
+            <div className="flex items-center justify-between gap-3 border-t border-rule bg-paper-alt px-4 py-2.5">
+              <span className="text-[0.65rem] text-ink-mute">
                 {copied ? (
-                  <span className="text-emerald-400">Email copied to clipboard</span>
+                  <span className="text-accent font-semibold">Email copied to clipboard</span>
                 ) : (
                   `${results.length} result${results.length === 1 ? '' : 's'}`
                 )}
               </span>
-              <span className="hidden items-center gap-3 text-[0.62rem] font-semibold text-white/35 sm:flex">
+              <span className="hidden items-center gap-3 text-[0.62rem] text-ink-mute sm:flex">
                 <span className="flex items-center gap-1">
-                  <kbd className="rounded border border-white/20 px-1 py-0.5 font-mono">↑↓</kbd>
+                  <kbd className="border border-rule px-1 py-0.5 font-mono">↑↓</kbd>
                   navigate
                 </span>
                 <span className="flex items-center gap-1">
-                  <kbd className="rounded border border-white/20 px-1 py-0.5 font-mono">↵</kbd>
+                  <kbd className="border border-rule px-1 py-0.5 font-mono">↵</kbd>
                   select
                 </span>
               </span>

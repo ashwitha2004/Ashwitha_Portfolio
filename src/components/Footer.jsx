@@ -1,9 +1,8 @@
-import React from 'react';
-import { personalInfo, socialLinks, footerContent } from '../data/portfolioData';
+﻿import { personalInfo, socialLinks, footerContent } from '../data/portfolioData';
 
 const Footer = () => {
   return (
-    <footer className="bg-[#111111] text-[#d4d4d4] py-16 px-6 md:px-12 w-full font-mono text-[10px] md:text-xs tracking-widest flex flex-col justify-between min-h-[50vh]">
+    <footer className="bg-ink text-paper/60 pt-20 pb-10 px-6 md:px-12 w-full font-sans text-[0.7rem] md:text-xs tracking-wide flex flex-col justify-between border-t border-rule-dark">
       
       {/* Top Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 w-full font-medium">
@@ -24,24 +23,25 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Middle Huge Text */}
+      {/* Middle display wordmark */}
       <div className="w-full flex justify-center items-center py-20 md:py-24 overflow-hidden">
-        <h2 className="text-[18vw] md:text-[16vw] leading-none font-sans font-bold tracking-tighter lowercase select-none text-[#f4f4f4] w-full text-center">
-          {personalInfo.brandName.toLowerCase()}
+        <h2 className="font-display text-[18vw] md:text-[15vw] leading-none select-none text-paper w-full text-center">
+          {personalInfo.brandName}
+          <span className="text-accent-lt">.</span>
         </h2>
       </div>
 
       {/* Bottom Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 w-full items-end font-medium">
         <div className="flex flex-col gap-6">
-          <a href="#contact" className="underline hover:text-white transition-colors underline-offset-4 decoration-1 font-bold">Contact</a>
-          <p className="text-white/60 font-mono text-[9px] md:text-[10px]">
+          <a href="#contact" className="underline hover:text-paper transition-colors underline-offset-4 decoration-1 font-bold">Contact</a>
+          <p className="text-paper/40 text-[0.65rem]">
             {footerContent.copyright}
           </p>
         </div>
         
         <div className="flex flex-col gap-3 md:items-center">
-          <a href={`mailto:${personalInfo.emails.primary}`} className="underline hover:text-white transition-colors underline-offset-4 decoration-1 lowercase">
+          <a href={`mailto:${personalInfo.emails.primary}`} className="underline hover:text-paper transition-colors underline-offset-4 decoration-1 lowercase">
             {personalInfo.emails.primary}
           </a>
           {/* Social Links */}
@@ -51,7 +51,7 @@ const Footer = () => {
               href={socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d4d4d4] hover:text-white transition-colors duration-300"
+              className="text-paper/60 hover:text-paper transition-colors duration-300"
               aria-label="GitHub"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -63,7 +63,7 @@ const Footer = () => {
               href={socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#d4d4d4] hover:text-white transition-colors duration-300"
+              className="text-paper/60 hover:text-paper transition-colors duration-300"
               aria-label="LinkedIn"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@ const Footer = () => {
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-white transition-colors underline-offset-4 decoration-1"
+            className="underline hover:text-paper transition-colors underline-offset-4 decoration-1"
           >
             Explore My GitHub
           </a>

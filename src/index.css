@@ -1,6 +1,25 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Editorial design system
+   Warm paper, near-black ink, one deep-blue accent. Sections are
+   separated by hairline rules and whitespace rather than ornament.
+   ============================================================ */
 @theme {
+  /* Neutral, not warm. The earlier beige-tinted paper and brown-grey text
+     read muddy on screen; these are clean whites and cool near-blacks. */
+  --color-paper:     #ffffff;  /* primary page ground */
+  --color-paper-alt: #f4f6f8;  /* alternating band */
+  --color-ink:       #0d1117;  /* headings, dark sections */
+  --color-ink-soft:  #3d4551;  /* body copy */
+  --color-ink-mute:  #67717f;  /* captions, meta — 4.5:1 on white */
+  --color-accent:    #1b4fd8;  /* clear blue, high contrast on white */
+  --color-accent-lt: #5b86f0;
+  --color-rule:      #e3e7ec;  /* hairlines on paper */
+  --color-rule-dark: #232a33;  /* hairlines on ink */
+
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+
   --animate-float: float 6s ease-in-out infinite;
 
   @keyframes float {
@@ -16,9 +35,33 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: #000;
-  color: #fff;
+  background-color: #ffffff;
+  color: #0d1117;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display face: large, light, generously tracked — the editorial voice. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Small uppercase label used above section headings, in place of pills. */
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Numbered figure caption, magazine style. */
+.figure-num {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
 }
 
 [data-aos="drop-bounce"] {
@@ -54,11 +97,11 @@ body {
 .text-sheen {
   background: linear-gradient(
     100deg,
-    var(--sheen-base, #ffffff) 0%,
-    var(--sheen-base, #ffffff) 38%,
-    var(--sheen-accent, #ff6b6b) 50%,
-    var(--sheen-base, #ffffff) 62%,
-    var(--sheen-base, #ffffff) 100%
+    var(--sheen-base, #0d1117) 0%,
+    var(--sheen-base, #0d1117) 38%,
+    var(--sheen-accent, #1b4fd8) 50%,
+    var(--sheen-base, #0d1117) 62%,
+    var(--sheen-base, #0d1117) 100%
   );
   background-size: 200% auto;
   -webkit-background-clip: text;
@@ -87,7 +130,7 @@ body {
   .text-sheen,
   .aura,
   .caret { animation: none; }
-  .text-sheen { color: var(--sheen-base, #ffffff); background: none; -webkit-background-clip: initial; background-clip: initial; }
+  .text-sheen { color: var(--sheen-base, #0d1117); background: none; -webkit-background-clip: initial; background-clip: initial; }
 }
 
 /* Command palette entrance */

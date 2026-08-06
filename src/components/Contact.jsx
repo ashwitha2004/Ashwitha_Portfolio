@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { emailjsConfig, personalInfo, socialLinks } from '../data/portfolioData';
 
@@ -73,36 +73,33 @@ const Contact = () => {
   };
 
   return (
-    <section ref={ref} id="contact" className="bg-[#0a0a0a] w-full min-h-screen relative overflow-hidden flex items-end pt-32 pb-0 md:pb-0 border-t border-gray-900">
-      {/* Huge Background Text */}
-      <motion.div 
+    <section ref={ref} id="contact" className="bg-ink w-full relative overflow-hidden pt-24 pb-0">
+      {/* Oversized display word, parallaxed */}
+      <motion.div
         style={{ y }}
-        className="absolute top-0 left-0 w-full h-full flex flex-col justify-start items-center overflow-hidden pointer-events-none z-0 pt-16 md:pt-12"
+        className="absolute top-0 left-0 w-full flex justify-center overflow-hidden pointer-events-none z-0 pt-10"
       >
-        <h1 
-          className="text-[25vw] leading-[0.75] font-black text-white uppercase tracking-tighter select-none scale-y-[1.6] origin-top"
-          style={{ fontFamily: "'Impact', 'Arial Black', sans-serif" }}
-        >
-          Contact
+        <h1 className="font-display text-[22vw] leading-[0.8] text-paper/[0.06] select-none whitespace-nowrap">
+          Get in touch
         </h1>
       </motion.div>
 
-      {/* Form Card Overlay */}
-      <div className="relative z-10 w-full flex justify-end items-end">
-        <div 
+      {/* Form */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-12">
+        <div
           data-aos="fade-up"
-          className="bg-[#ff2a2a] w-full md:w-[85%] lg:w-[75%] p-8 md:p-16 text-white flex flex-col justify-between"
+          className="w-full text-paper flex flex-col justify-between"
         >
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-8 mb-12">
-            <div className="text-xs font-bold tracking-[0.2em] uppercase opacity-90">
-              Reach Me
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-8 mb-14 border-b border-rule-dark pb-6">
+            <div className="eyebrow text-paper/45">
+              08 — Contact
             </div>
             {/* LinkedIn Quick Link */}
             <a
               href={socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs font-black uppercase tracking-wider bg-white/10 hover:bg-white hover:text-red-600 border border-white/20 px-4 py-2 rounded-full transition-all duration-300"
+              className="flex items-center gap-2 border border-paper/30 px-4 py-2 text-[0.72rem] font-semibold tracking-wide text-paper hover:bg-paper hover:text-ink transition-colors duration-300"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               Message on LinkedIn
@@ -120,7 +117,7 @@ const Contact = () => {
                     name="first_name"
                     placeholder="First Name" 
                     required
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
+                    className="w-full bg-transparent border-b border-paper/25 pb-3 text-lg focus:outline-none focus:border-accent-lt transition-colors placeholder-paper/45 font-normal rounded-none"
                   />
                 </div>
                 <div className="relative">
@@ -129,7 +126,7 @@ const Contact = () => {
                     id="lastName" 
                     name="last_name"
                     placeholder="Last Name" 
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
+                    className="w-full bg-transparent border-b border-paper/25 pb-3 text-lg focus:outline-none focus:border-accent-lt transition-colors placeholder-paper/45 font-normal rounded-none"
                   />
                 </div>
                 <div className="relative">
@@ -139,7 +136,7 @@ const Contact = () => {
                     name="user_email"
                     placeholder="Email" 
                     required
-                    className="w-full bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium rounded-none"
+                    className="w-full bg-transparent border-b border-paper/25 pb-3 text-lg focus:outline-none focus:border-accent-lt transition-colors placeholder-paper/45 font-normal rounded-none"
                   />
                 </div>
               </div>
@@ -152,7 +149,7 @@ const Contact = () => {
                     name="message"
                     placeholder="Type your message here" 
                     required
-                    className="w-full h-full min-h-[120px] bg-transparent border-b border-white/40 pb-3 text-lg focus:outline-none focus:border-white transition-colors placeholder-white font-medium resize-none rounded-none"
+                    className="w-full h-full min-h-[120px] bg-transparent border-b border-paper/25 pb-3 text-lg focus:outline-none focus:border-accent-lt transition-colors placeholder-paper/45 font-normal resize-none rounded-none"
                   ></textarea>
                 </div>
               </div>
@@ -161,12 +158,12 @@ const Contact = () => {
             {/* Bottom Section */}
             <div className="flex flex-col md:flex-row gap-12 mt-4">
               {/* Left text */}
-              <div className="flex-1 flex items-start gap-4 text-sm font-medium text-white/90">
-                <input 
-                  type="checkbox" 
-                  id="permission" 
-                  className="mt-1 w-4 h-4 rounded-sm border-white/40 bg-transparent text-white focus:ring-white focus:ring-offset-0 focus:ring-offset-transparent cursor-pointer" 
-                  style={{ accentColor: "white" }}
+              <div className="flex-1 flex items-start gap-4 text-sm text-paper/80">
+                <input
+                  type="checkbox"
+                  id="permission"
+                  className="mt-1 w-4 h-4 rounded-none border-paper/40 bg-transparent cursor-pointer"
+                  style={{ accentColor: "#3f6187" }}
                 />
                 <label htmlFor="permission" className="cursor-pointer max-w-[280px] leading-snug">
                   I give permission to contact me at this email address.
@@ -174,31 +171,31 @@ const Contact = () => {
               </div>
 
               {/* Right text & button */}
-              <div className="flex-1 flex flex-col gap-8 text-xs text-white/70 font-medium">
+              <div className="flex-1 flex flex-col gap-8 text-xs text-paper/60">
                 <p className="leading-relaxed max-w-[400px]">
                   Your message will be sent directly to my inbox. I typically respond within 24-48 hours.
                 </p>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
                   <p className="max-w-[250px] leading-relaxed">
-                    For urgent inquiries, reach me at <a href={`mailto:${personalInfo.emails.primary}`} className="underline hover:text-white transition-colors">{personalInfo.emails.primary}</a>
+                    For urgent inquiries, reach me at <a href={`mailto:${personalInfo.emails.primary}`} className="underline underline-offset-4 hover:text-paper transition-colors">{personalInfo.emails.primary}</a>
                   </p>
                   
                   <button 
                     type="submit" 
                     disabled={status === 'sending'}
-                    className={`px-8 py-3 rounded-full border border-white/40 text-white font-bold flex items-center justify-center gap-3 transition-all duration-300 group whitespace-nowrap self-start sm:self-auto ${
-                      status === 'sending' 
-                        ? 'opacity-50 cursor-not-allowed bg-white/10' 
+                    className={`px-8 py-3 border text-[0.82rem] font-semibold tracking-wide flex items-center justify-center gap-3 transition-colors duration-300 group whitespace-nowrap self-start sm:self-auto ${
+                      status === 'sending'
+                        ? 'opacity-50 cursor-not-allowed border-paper/25 text-paper'
                         : status === 'success'
-                        ? 'bg-green-600 border-green-500 text-white shadow-[0_0_20px_rgba(22,163,74,0.4)]'
+                        ? 'bg-accent border-accent text-paper'
                         : status === 'error'
-                        ? 'bg-red-800 border-red-700 text-white'
-                        : 'hover:bg-white hover:text-[#ff2a2a]'
+                        ? 'border-red-400 text-red-300'
+                        : 'border-paper/50 text-paper hover:bg-paper hover:text-ink'
                     }`}
                   >
                     {status === 'sending' ? (
                       <span className="flex items-center gap-2">
-                        <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
+                        <svg className="animate-spin h-5 w-5 text-paper" viewBox="0 0 24 24" fill="none">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>

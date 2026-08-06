@@ -11,7 +11,7 @@ const Row = ({ items, duration, reverse = false }) => (
       {[...items, ...items].map((tech, i) => (
         <span
           key={`${tech}-${i}`}
-          className="shrink-0 rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-bold tracking-wide text-white/70 whitespace-nowrap transition-colors duration-300 hover:border-[#ff2a2a]/60 hover:bg-[#ff2a2a]/15 hover:text-white"
+          className="shrink-0 border border-rule-dark px-5 py-2 text-[0.8rem] font-medium tracking-wide text-paper/65 whitespace-nowrap transition-colors duration-300 hover:border-accent-lt hover:text-paper"
         >
           {tech}
         </span>
@@ -27,13 +27,11 @@ const TechMarquee = () => {
 
   return (
     <section
-      className="relative w-full overflow-hidden bg-[#0a0a0a] py-10 md:py-14"
+      className="relative w-full overflow-hidden bg-ink py-12 md:py-16"
       aria-label="Technologies I work with"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]" />
-
       <div className="relative z-10 flex flex-col gap-3">
-        <p className="mb-2 text-center text-[0.65rem] font-black uppercase tracking-[0.25em] text-white/30">
+        <p className="eyebrow mb-6 text-center text-paper/35">
           The stack I reach for
         </p>
         <Row items={topRow} duration="38s" />

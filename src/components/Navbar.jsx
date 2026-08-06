@@ -1,20 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { personalInfo } from '../data/portfolioData';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  // Seeded from the actual scroll position, not hard-coded false: loading a
+  // deep link like /#projects jumps down the page without firing a scroll
+  // event, which would otherwise leave the bar stuck in its transparent state.
+  const [isScrolled, setIsScrolled] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > 50
+  );
 
-  // Handle scroll to make navbar more solid
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -22,93 +22,110 @@ const Navbar = () => {
 
   const hireMeMailto = `mailto:${personalInfo.emails.primary}?subject=Hiring Inquiry – Portfolio&body=Hello ${personalInfo.name},%0D%0A%0D%0AI came across your portfolio and would like to discuss an opportunity with you.%0D%0A%0D%0ALooking forward to hearing from you.%0D%0ABest Regards,`;
 
+  // Over the hero photo the bar is transparent with light type; once scrolled
+  // onto paper it becomes an opaque paper bar with ink type.
+  const onPaper = isScrolled && !isOpen;
+
   return (
-    <nav 
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        isOpen 
-          ? 'bg-[#ff2a2a] py-4'
-          : isScrolled 
-            ? 'bg-transparent py-4' 
+    <nav
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        isOpen
+          ? 'bg-ink py-4'
+          : isScrolled
+            ? 'bg-paper/95 backdrop-blur-md border-b border-rule py-3'
             : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        
-        {/* Left Side: Logo/Name */}
-        <div className="flex items-center">
-          <a href="#" className="text-white text-2xl font-black tracking-tight whitespace-nowrap">
-            {personalInfo.brandName}<span className="text-red-500">.</span>
-          </a>
-        </div>
+      <div className="max-w-6xl mx-auto px-6 md:px-12 flex justify-between items-center">
 
-        {/* Center: Desktop Menu Links */}
-        <div className="hidden md:flex space-x-8">
+        {/* Wordmark */}
+        <a
+          href="#home"
+          className={`font-display text-2xl md:text-[1.7rem] tracking-tight transition-colors duration-500 ${
+            onPaper ? 'text-ink' : 'text-paper'
+          }`}
+        >
+          {personalInfo.brandName}
+          <span className="text-accent">.</span>
+        </a>
+
+        {/* Desktop links */}
+        <div className="hidden md:flex items-center gap-9">
           {navLinks.map((link) => (
-            <a 
-              key={link} 
+            <a
+              key={link}
               href={`#${link.toLowerCase()}`}
-              className="text-white/80 hover:text-white font-medium relative group transition-colors duration-300"
+              className={`relative group text-[0.82rem] font-semibold tracking-wide transition-colors duration-300 ${
+                onPaper ? 'text-ink-soft hover:text-ink' : 'text-paper/75 hover:text-paper'
+              }`}
             >
               {link}
-              {/* Smooth hover underline */}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-red-500 transition-all duration-300 group-hover:w-full"></span>
+              <span
+                className={`absolute -bottom-1.5 left-0 h-px w-0 transition-all duration-300 group-hover:w-full ${
+                  onPaper ? 'bg-accent' : 'bg-paper'
+                }`}
+              />
             </a>
           ))}
         </div>
 
-        {/* Right Side: CTA Button */}
+        {/* CTA */}
         <div className="hidden md:block">
-          <a 
+          <a
             href={hireMeMailto}
-            className="px-6 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)] transition-all duration-300 backdrop-blur-md"
+            className={`px-5 py-2 text-[0.82rem] font-semibold tracking-wide border transition-all duration-300 ${
+              onPaper
+                ? 'border-ink text-ink hover:bg-ink hover:text-paper'
+                : 'border-paper/60 text-paper hover:bg-paper hover:text-ink'
+            }`}
           >
-            Hire Me
+            Get in touch
           </a>
         </div>
 
-        {/* Mobile Hamburger Menu Icon */}
-        <div className="md:hidden flex items-center">
-          <button 
-            onClick={() => setIsOpen(!isOpen)}
-            className="text-white focus:outline-none p-2"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        </div>
+        {/* Mobile toggle */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+          className={`md:hidden p-2 focus:outline-none transition-colors ${
+            isOpen ? 'text-paper' : onPaper ? 'text-ink' : 'text-paper'
+          }`}
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+            {isOpen ? (
+              <path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" />
+            ) : (
+              <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            )}
+          </svg>
+        </button>
       </div>
 
-      {/* Mobile Slide-Down Menu */}
-      <div 
-        className={`md:hidden absolute top-full left-0 w-full transition-all duration-300 overflow-hidden ${
-          isOpen ? 'max-h-96 py-4 opacity-100 bg-[#ff2a2a] shadow-2xl' : 'max-h-0 opacity-0 bg-transparent'
+      {/* Mobile menu */}
+      <div
+        className={`md:hidden absolute top-full left-0 w-full overflow-hidden transition-all duration-400 ${
+          isOpen ? 'max-h-96 py-6 opacity-100 bg-ink' : 'max-h-0 opacity-0'
         }`}
       >
-        <div className="flex flex-col px-6 space-y-4">
+        <div className="flex flex-col px-6">
           {navLinks.map((link) => (
-            <a 
-              key={link} 
+            <a
+              key={link}
               href={`#${link.toLowerCase()}`}
               onClick={() => setIsOpen(false)}
-              className="text-white hover:text-black font-bold text-lg border-b border-white/20 pb-2 transition-colors"
+              className="font-display text-2xl text-paper py-3 border-b border-rule-dark"
             >
               {link}
             </a>
           ))}
-          <div className="pt-4 pb-2">
-             <a 
-               href={hireMeMailto}
-               onClick={() => setIsOpen(false)} 
-               className="inline-block px-6 py-3 rounded-full bg-white text-[#ff2a2a] font-black hover:bg-black hover:text-white transition-colors w-full text-center shadow-lg"
-             >
-               Hire Me
-             </a>
-          </div>
+          <a
+            href={hireMeMailto}
+            onClick={() => setIsOpen(false)}
+            className="mt-6 border border-paper px-6 py-3 text-center text-sm font-semibold tracking-wide text-paper"
+          >
+            Get in touch
+          </a>
         </div>
       </div>
     </nav>

@@ -12,7 +12,7 @@ const ScrollProgress = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-[95] h-[3px] origin-left bg-gradient-to-r from-[#ff2a2a] via-red-400 to-white shadow-[0_0_12px_rgba(255,42,42,0.6)]"
+      className="fixed top-0 left-0 right-0 z-[95] h-[2px] origin-left bg-accent"
       aria-hidden="true"
     />
   );

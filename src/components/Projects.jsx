@@ -1,4 +1,3 @@
-import React from 'react';
 import { projects, socialLinks, sectionCopy } from '../data/portfolioData';
 
 const GitHubIcon = () => (
@@ -14,44 +13,38 @@ const ExternalLinkIcon = () => (
 );
 
 const ProjectCard = ({ project, aosDelay }) => (
-  <div 
+  <div
     data-aos="fade-up"
     data-aos-delay={aosDelay}
-    className={`relative rounded-2xl p-[1px] group transition-all duration-500 ${
-      project.isFlagship 
-        ? 'bg-gradient-to-br from-red-500/50 via-white/10 to-red-500/30 hover:from-red-500 hover:via-red-400/30 hover:to-red-500/60' 
-        : 'bg-white/10 hover:bg-white/20'
-    }`}
+    className="group border-t border-rule-dark pt-8 transition-colors duration-500 hover:border-accent-lt"
   >
-    <div className={`rounded-2xl p-6 md:p-8 h-full backdrop-blur-md transition-all duration-500 ${
-      project.isFlagship 
-        ? 'bg-[#0f0f0f]/95 group-hover:bg-[#0f0f0f]/90' 
-        : 'bg-[#111111]/90 group-hover:bg-[#111111]/80'
-    }`}>
+    <div>
       {/* Badge */}
       {project.badge && (
-        <span className="inline-block text-xs font-bold tracking-widest uppercase text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20 mb-4">
+        <span className="eyebrow mb-5 inline-block text-accent-lt">
           {project.badge}
         </span>
       )}
 
       {/* Number + Title */}
-      <div className="flex items-baseline gap-4 mb-4">
-        <span className="text-5xl font-black text-white/10 font-serif italic">{project.number}</span>
-        <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{project.title}</h3>
+      <div className="mb-5 flex items-baseline gap-5">
+        <span className="figure-num text-paper/30">{project.number}</span>
+        <h3 className="font-display text-3xl md:text-[2.6rem] leading-tight text-paper">
+          {project.title}
+        </h3>
       </div>
 
       {/* Description */}
-      <p className="text-white/60 text-sm md:text-base leading-relaxed mb-6 max-w-2xl font-medium">
+      <p className="text-paper/60 text-[0.95rem] md:text-base leading-[1.75] mb-7 max-w-3xl">
         {project.description}
       </p>
 
       {/* Tech Tags */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex flex-wrap gap-x-5 gap-y-2 mb-8">
         {project.techTags.map((tag) => (
-          <span 
+          <span
             key={tag}
-            className="px-3 py-1 text-xs font-bold text-white/70 bg-white/5 rounded-full border border-white/10 hover:bg-red-500/20 hover:border-red-500/30 hover:text-red-300 transition-all duration-300 cursor-default"
+            className="text-[0.72rem] font-medium tracking-wide text-paper/45 transition-colors duration-300 group-hover:text-paper/70"
           >
             {tag}
           </span>
@@ -66,7 +59,7 @@ const ProjectCard = ({ project, aosDelay }) => (
             href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white hover:text-black transition-all duration-300 group/btn"
+            className="flex items-center gap-2 border border-paper/30 px-5 py-2.5 text-[0.78rem] font-semibold tracking-wide text-paper hover:bg-paper hover:text-ink transition-colors duration-300"
           >
             <GitHubIcon />
             GitHub
@@ -79,10 +72,10 @@ const ProjectCard = ({ project, aosDelay }) => (
             href={project.links.demo || '#'}
             target={project.links.demo ? "_blank" : undefined}
             rel={project.links.demo ? "noopener noreferrer" : undefined}
-            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-              project.links.demo 
-                ? 'bg-[#ff2a2a] text-white hover:bg-red-600 hover:shadow-[0_0_20px_rgba(255,42,42,0.4)]' 
-                : 'bg-white/5 text-white/40 border border-white/10 cursor-not-allowed'
+            className={`flex items-center gap-2 px-5 py-2.5 text-[0.78rem] font-semibold tracking-wide transition-colors duration-300 ${
+              project.links.demo
+                ? 'bg-accent text-paper hover:bg-accent-lt'
+                : 'border border-paper/12 text-paper/30 cursor-not-allowed'
             }`}
           >
             <ExternalLinkIcon />
@@ -96,7 +89,7 @@ const ProjectCard = ({ project, aosDelay }) => (
             href={project.links.frontendDemo}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#ff2a2a] text-white text-sm font-semibold hover:bg-red-600 hover:shadow-[0_0_20px_rgba(255,42,42,0.4)] transition-all duration-300"
+            className="flex items-center gap-2 px-5 py-2.5 bg-accent text-paper text-[0.78rem] font-semibold tracking-wide hover:bg-accent-lt transition-colors duration-300"
           >
             <ExternalLinkIcon />
             Frontend Demo
@@ -109,7 +102,7 @@ const ProjectCard = ({ project, aosDelay }) => (
             href={project.links.backendApi}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 transition-all duration-300"
+            className="flex items-center gap-2 border border-paper/30 px-5 py-2.5 text-[0.78rem] font-semibold tracking-wide text-paper hover:bg-paper hover:text-ink transition-colors duration-300"
           >
             <ExternalLinkIcon />
             Backend API
@@ -122,29 +115,27 @@ const ProjectCard = ({ project, aosDelay }) => (
 
 const Projects = () => {
   return (
-    <section id="projects" className="bg-[#0a0a0a] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px]">
+    <section id="projects" className="bg-ink pt-24 pb-28 px-6 md:px-12 w-full relative font-sans">
       <div className="max-w-6xl mx-auto">
-        
+
         {/* Header */}
-        <div data-aos="fade-up" className="mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 border border-white/20 rounded-full px-5 py-1.5 text-sm text-white/60 font-bold mb-8 shadow-sm bg-white/5 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff2a2a] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ff2a2a]" />
-            </span>
-            {sectionCopy.projects.badge}
-          </div>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] mb-6 tracking-tight">
-            {sectionCopy.projects.heading} <br className="hidden md:block" />
-            <span className="text-sheen">{sectionCopy.projects.headingBreak}</span>
+        <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
+          <span className="eyebrow text-paper/40 whitespace-nowrap">04 — {sectionCopy.projects.badge}</span>
+          <span className="h-px flex-1 bg-rule-dark" />
+        </div>
+
+        <div data-aos="fade-up" className="mb-20 max-w-3xl">
+          <h2 className="font-display text-4xl md:text-6xl text-paper leading-[1.05] mb-6">
+            {sectionCopy.projects.heading}{' '}
+            <span className="italic text-accent-lt">{sectionCopy.projects.headingBreak}</span>
           </h2>
-          <p className="text-white/50 text-base md:text-lg max-w-lg font-medium leading-relaxed">
+          <p className="text-paper/55 text-base md:text-lg max-w-xl leading-relaxed">
             {sectionCopy.projects.description}
           </p>
         </div>
 
         {/* Project Cards */}
-        <div className="flex flex-col gap-6 md:gap-8">
+        <div className="flex flex-col gap-14">
           {projects.map((project, index) => (
             <ProjectCard 
               key={project.id} 
@@ -155,17 +146,16 @@ const Projects = () => {
         </div>
 
         {/* GitHub CTA */}
-        <div data-aos="fade-up" data-aos-delay="500" className="mt-16 flex justify-center">
+        <div data-aos="fade-up" className="mt-20 flex justify-center">
           <a
             href={socialLinks.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg hover:bg-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-all duration-500 group"
+            className="group flex items-center gap-3 border-b border-paper/30 pb-2 font-display text-2xl text-paper transition-colors duration-300 hover:border-accent-lt hover:text-accent-lt"
           >
-            <GitHubIcon />
-            Explore All My Repositories
-            <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            Explore all repositories
+            <svg className="w-5 h-5 transform transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
         </div>

@@ -1,91 +1,96 @@
-import React from 'react';
-import { internshipsList, sectionCopy } from '../data/portfolioData';
+import { internshipsList, sectionCopy, education } from '../data/portfolioData';
 
 const InternshipCard = ({ intern, index }) => (
-  <div 
+  <div
     data-aos="fade-up"
-    data-aos-delay={index * 150}
-    className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8 hover:scale-[1.02] hover:bg-black/35 hover:shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 flex flex-col justify-between"
+    data-aos-delay={index * 120}
+    className="group border-t border-rule pt-7 transition-colors duration-500 hover:border-accent"
   >
-    <div>
-      <div className="flex justify-between items-start mb-6">
-        <span className="text-white/40 text-xs font-mono font-bold tracking-widest uppercase">
-          {intern.duration}
-        </span>
-        <span className="bg-white/10 text-white text-[10px] font-black tracking-widest uppercase py-1 px-3 rounded-full border border-white/15">
-          {intern.type}
-        </span>
-      </div>
-      <h3 className="text-white text-2xl font-black mb-1 tracking-tight">
-        {intern.role}
-      </h3>
-      <p className="text-red-200 text-sm font-black tracking-wide mb-6 uppercase">
-        {intern.organization}
-      </p>
-
-      {/* Skills gained */}
-      <div className="mb-6">
-        <h4 className="text-white/60 text-xs font-bold uppercase tracking-wider mb-2">Skills Gained:</h4>
-        <ul className="text-white/90 text-sm font-medium space-y-1 pl-4 list-disc">
-          {intern.skills.map((skill, i) => (
-            <li key={i}>{skill}</li>
-          ))}
-        </ul>
-      </div>
+    <div className="flex items-baseline justify-between gap-4 mb-5">
+      <span className="text-[0.7rem] font-mono tracking-wide text-ink-mute">
+        {intern.duration}
+      </span>
+      <span className="eyebrow text-accent">{intern.type}</span>
     </div>
 
-    {/* Technologies used */}
-    <div className="pt-4 border-t border-white/10">
-      <h4 className="text-white/60 text-xs font-bold uppercase tracking-wider mb-3">Technologies:</h4>
-      <div className="flex flex-wrap gap-2">
-        {intern.tech.map((t) => (
-          <span 
-            key={t}
-            className="px-3 py-1 text-xs font-mono font-bold text-white bg-white/10 rounded-full border border-white/10 hover:bg-white/20 transition-all"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
+    <h3 className="font-display text-2xl md:text-[1.75rem] leading-tight text-ink mb-1">
+      {intern.role}
+    </h3>
+    <p className="text-[0.78rem] font-semibold tracking-wide text-ink-soft mb-6">
+      {intern.organization}
+    </p>
+
+    <ul className="mb-7 space-y-1.5">
+      {intern.skills.map((skill, i) => (
+        <li key={i} className="flex gap-3 text-[0.9rem] leading-relaxed text-ink-soft">
+          <span className="mt-[0.55em] h-px w-3 shrink-0 bg-ink-mute" />
+          {skill}
+        </li>
+      ))}
+    </ul>
+
+    <div className="flex flex-wrap gap-x-4 gap-y-1.5 border-t border-rule pt-4">
+      {intern.tech.map((t) => (
+        <span key={t} className="text-[0.7rem] font-medium tracking-wide text-ink-mute">
+          {t}
+        </span>
+      ))}
     </div>
   </div>
 );
 
 const Internships = () => {
   return (
-    <section id="experience" className="bg-[#ff2a2a] pt-24 pb-32 px-6 md:px-12 w-full relative overflow-hidden font-sans">
-      
-      {/* Torn paper divider at top */}
-      <div className="absolute top-0 left-0 w-full pointer-events-none z-10 transform -translate-y-[1px] rotate-180">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20 fill-[#0a0a0a]">
-          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.62,189.5,99.8,242.79,81.82,282.88,63.6,321.39,56.44Z"></path>
-        </svg>
-      </div>
+    <section
+      id="experience"
+      className="bg-paper-alt pt-24 pb-24 px-6 md:px-12 w-full font-sans border-b border-rule"
+    >
+      <div className="max-w-6xl mx-auto">
 
-      <div className="max-w-6xl mx-auto relative z-20">
-        
-        {/* Header */}
-        <div data-aos="fade-up" className="mb-16 md:mb-20 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-4 tracking-tight uppercase">
+        <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
+          <span className="eyebrow text-ink-mute whitespace-nowrap">05 — Experience</span>
+          <span className="h-px flex-1 bg-rule" />
+        </div>
+
+        <div data-aos="fade-up" className="mb-16 max-w-3xl">
+          <h2 className="font-display text-4xl md:text-6xl text-ink leading-[1.05] mb-6">
             {sectionCopy.experience.heading}
           </h2>
-          <p className="text-red-50 text-base md:text-lg font-semibold max-w-xl mx-auto">
+          <p className="text-ink-soft text-base md:text-lg leading-relaxed max-w-xl">
             {sectionCopy.experience.description}
           </p>
         </div>
 
-        {/* Experience Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14">
           {internshipsList.map((intern, index) => (
             <InternshipCard key={intern.organization} intern={intern} index={index} />
           ))}
         </div>
 
-      </div>
+        {/* Education */}
+        <div id="education" data-aos="fade-up" className="mt-20 pt-10 border-t border-ink">
+          <p className="eyebrow text-ink-mute mb-8">Education</p>
+          <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-3 mb-3">
+            <h3 className="font-display text-2xl md:text-3xl text-ink">
+              {education.degree}
+            </h3>
+            <span className="text-[0.7rem] font-mono tracking-wide text-ink-mute shrink-0">
+              {education.duration}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-4">
+            <p className="text-[0.85rem] font-semibold tracking-wide text-ink-soft">
+              {education.institution}
+            </p>
+            <p className="text-[0.8rem] text-ink-mute">
+              CGPA <span className="text-accent font-semibold">{education.cgpa}</span>
+            </p>
+          </div>
+          <p className="text-ink-soft text-[0.9rem] leading-relaxed max-w-xl">
+            {education.note}
+          </p>
+        </div>
 
-      {/* Decorative stars */}
-      <div className="absolute bottom-10 left-10 text-black opacity-20 animate-pulse">
-        <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>
       </div>
     </section>
   );

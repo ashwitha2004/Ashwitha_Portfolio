@@ -16,7 +16,7 @@ export const personalInfo = {
     secondary: "ashwithareddykavvam39@gmail.com",
   },
   summary:
-    "Dynamic Software Engineer with hands-on startup experience building scalable full-stack web applications, backend architectures, and production-ready Generative AI/LLM systems. Proven expertise engineering robust API backends with Python and FastAPI, crafting fluid interfaces with React.js, and architecting advanced Retrieval-Augmented Generation (RAG) pipelines and multi-agent systems.",
+    "Software engineer who ships across the whole stack — secure API backends in Python and FastAPI, production React and Next.js interfaces, and Generative AI systems from RAG pipelines to multi-agent architectures. Currently working full-time at a startup on secure document and AI systems, alongside six shipped personal projects spanning payments, real-time platforms, document intelligence and LLM orchestration.",
   resumeUrl: "/Kavvam_Ashwitha_Resume.pdf",
 };
 
@@ -36,7 +36,7 @@ export const heroContent = {
     "Turning ideas into shipped software",
   ],
   subtitle:
-    "I build the unglamorous parts that make AI products actually work — retrieval that returns the right chunk, APIs that hold up under load, and interfaces people don't need a manual for.",
+    "I build the unglamorous parts that make software actually work — retrieval that returns the right chunk, APIs that survive real traffic, payment flows that reconcile, and interfaces nobody needs a manual for. Backend, frontend, and the AI layer in between.",
   ctaPrimary: { text: "View My Work", href: "#projects" },
   ctaSecondary: {
     text: "Contact Me",
@@ -47,7 +47,7 @@ export const heroContent = {
 
 export const aboutContent = {
   heading: "Hello!",
-  bio: `I'm <span class="text-black text-xl font-black mx-1 tracking-wide uppercase">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. Most of my work lives where AI meets production: retrieval pipelines that stay grounded, backends that survive real traffic, and frontends that get out of the user's way. I'd rather ship something that holds up than something that only demos well.`,
+  bio: `I'm <span class="font-display text-ink">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. I work end to end: designing the data model, writing the API, wiring the AI layer, then building the interface that makes all of it usable. Currently I'm doing that full-time at a startup, on secure document and AI systems.<br/><br/>Outside work I've built and shipped six of my own projects — payments, real-time platforms, retrieval systems that cite their sources rather than inventing them. The thread through all of it is that I'd rather ship something that holds up under real traffic than something that only demos well.`,
   techStack: ["Python", "FastAPI", "React & Next.js"],
 };
 
@@ -98,17 +98,17 @@ export const sectionCopy = {
     heading: "Things I built",
     headingBreak: "and shipped",
     description:
-      "Six projects, all deployed and running. Each one taught me something the tutorials leave out.",
+      "Six shipped systems — secure infrastructure, RAG pipelines, real-time platforms, payments and automation. Four have live demos you can open right now.",
   },
   experience: {
-    heading: "Work Experience",
+    heading: "Where I've shipped",
     description:
-      "Where I've written code other people depend on — a startup engineering role and two internships that put my work in front of real users.",
+      "A startup engineering role and two internships — backend, frontend and machine learning, all with code running in front of real users.",
   },
   strengths: {
-    heading: "How I Work",
+    heading: "How I work",
     description:
-      "The traits that show up in code review, not just on a résumé.",
+      "The traits that show up in code review and standups, not just on a résumé.",
   },
 };
 
@@ -134,17 +134,30 @@ export const technicalSkills = {
         { name: "Prompt Engineering", level: 90 },
         { name: "LangChain", level: 88 },
         { name: "FAISS / Pinecone", level: 85 },
+        { name: "OCR (Tesseract, Apache Tika)", level: 86 },
+        { name: "CLIP / Embeddings", level: 80 },
       ],
     },
     {
-      title: "Backend & Frameworks",
+      title: "Backend & APIs",
       skills: [
         { name: "FastAPI", level: 92 },
+        { name: "Node.js / Express", level: 84 },
+        { name: "RESTful APIs", level: 90 },
+        { name: "Socket.IO / Realtime", level: 80 },
+        { name: "JWT / OAuth / OTP Auth", level: 87 },
+        { name: "Razorpay Integration", level: 78 },
+      ],
+    },
+    {
+      title: "Frontend",
+      skills: [
         { name: "React.js", level: 90 },
         { name: "Next.js", level: 82 },
-        { name: "Node.js / Express", level: 80 },
-        { name: "RESTful APIs", level: 90 },
-        { name: "Tailwind CSS", level: 85 },
+        { name: "Redux Toolkit", level: 82 },
+        { name: "Tailwind CSS", level: 88 },
+        { name: "Vite", level: 85 },
+        { name: "Responsive UI", level: 88 },
       ],
     },
     {
@@ -154,17 +167,19 @@ export const technicalSkills = {
         { name: "Supabase", level: 86 },
         { name: "MongoDB", level: 82 },
         { name: "AWS S3 / Object Storage", level: 80 },
+        { name: "Cloudinary", level: 78 },
+        { name: "Database Normalization", level: 85 },
       ],
     },
     {
-      title: "Tools & Core Concepts",
+      title: "Tooling & Practice",
       skills: [
         { name: "Git & GitHub", level: 90 },
         { name: "Docker", level: 82 },
+        { name: "GitHub Actions / CI", level: 84 },
+        { name: "Playwright Automation", level: 82 },
         { name: "Postman", level: 88 },
-        { name: "JWT / OTP Authentication", level: 85 },
-        { name: "Database Normalization", level: 85 },
-        { name: "SDLC", level: 88 },
+        { name: "SDLC & Agile", level: 88 },
       ],
     },
   ],
@@ -198,29 +213,29 @@ export const projects = [
     isFlagship: true,
   },
   {
-    id: "rag-medical-assistant",
+    id: "medassist-medical-rag",
     number: "02",
-    badge: null,
-    title: "RAG Medical Assistant",
+    badge: "🔬 Live Demo",
+    title: "MedAssist — Medical RAG Chatbot",
     description:
-      "A production-grade Retrieval-Augmented Generation conversational platform built with LangChain to securely ingest, chunk, and index voluminous medical literature. Paired an optimized document-splitting and recursive embedding pipeline with Pinecone vector databases for clean context retrieval, and enforced structured prompt templates with guardrails to eliminate LLM hallucination.",
-    techTags: ["LangChain", "Pinecone", "Python", "RAG", "Prompt Engineering", "Vector Search"],
+      "A Retrieval-Augmented Generation chatbot that answers medical questions from reference literature and cites the exact source document and page for every answer. Rather than trusting a model's memorised knowledge — which can't be cited and may be fabricated — it embeds each document chunk into a FAISS index, retrieves the most relevant passages, and constrains a Groq-hosted Llama 3.3 model to answer only from that context. Retrieval depth, chain strategy, model and temperature are all adjustable at runtime, with exponential-backoff retries and automatic provider fallback behind it.",
+    techTags: ["Python", "LangChain", "FAISS", "sentence-transformers", "Groq / Llama 3.3", "Streamlit", "PyPDF"],
     links: {
-      github: "https://github.com/ashwitha2004/",
-      demo: null,
+      github: "https://github.com/ashwitha2004/medical-rag-chatbot",
+      demo: "https://medical-rag-chatbot-khlrsjhnxdz5g2qfknn8af.streamlit.app",
     },
     isFlagship: false,
   },
   {
-    id: "ai-job-application-pipeline",
+    id: "job-application-automation-platform",
     number: "03",
     badge: null,
-    title: "AI-Powered Job Application Automation Pipeline",
+    title: "AI Job Application Automation Platform",
     description:
-      "An automation pipeline aggregating job listings from Adzuna and JSearch (LinkedIn, Indeed, Glassdoor). Integrated the Gemini API to parse job descriptions and dynamically tailor resume skills for ATS alignment, automated ATS score verification with Playwright in an iterative re-tailoring loop targeting 90%+ scores, and wired up a Google Sheets/Drive integration on a scheduled GitHub Actions workflow running 3x daily.",
-    techTags: ["Python", "Gemini API", "Playwright", "GitHub Actions", "Google Sheets API", "Automation"],
+      "A multi-user platform that automates the highest-effort part of a job search: tailoring a résumé for every posting. It scrapes fresh listings from Adzuna and JSearch, uses an LLM to parse each description into structured requirements, rewrites the master résumé to match, and compiles a typeset one-page PDF via LaTeX. The distinguishing piece is a closed ATS loop — the generated PDF is scored through browser automation, missing keywords are read back, and the résumé is re-tailored across up to three rounds until it clears the target. Runs as a web app with per-user accounts and data isolation, and headlessly on a GitHub Actions schedule three times daily.",
+    techTags: ["Python", "FastAPI", "SQLite", "Gemini", "Claude", "Playwright", "LaTeX", "GitHub Actions", "Docker"],
     links: {
-      github: "https://github.com/ashwitha2004/",
+      github: "https://github.com/ashwitha2004/Job_Search_Bot",
       demo: null,
     },
     isFlagship: false,
@@ -501,26 +516,28 @@ export const certificates = {
 };
 
 export const education = {
-  degree: "B.Tech – Computer Science & Engineering (Data Science)",
+  degree: "B.Tech — Computer Science & Engineering (Data Science)",
   institution: "CMR Institute of Technology",
-  cgpa: "7.8",
+  cgpa: "7.8 / 10",
+  duration: "2022 – 2026",
   graduation: "2026",
+  note: "Specialised in data science while working production engineering roles alongside coursework.",
 };
 
 // Work Experience Data
 export const internshipsList = [
   {
     organization: "TCT Projects (The Career Tech)",
-    role: "Software Developer (Full-Stack & AI Systems)",
-    duration: "April 2026 – Present",
+    role: "AI Full Stack Developer",
+    duration: "January 9, 2026 – Present",
     type: "Full-Time",
     skills: [
-      "AI-Powered Document Verification",
-      "Secure RESTful API Design",
-      "Async OCR Processing Pipelines",
-      "Database Normalization & Schema Optimization",
+      "Full-stack feature delivery, backend through UI",
+      "Secure REST API design and authentication",
+      "AI and document-processing pipelines",
+      "Database design, optimization and testing",
     ],
-    tech: ["Python", "FastAPI", "React.js", "PostgreSQL", "Supabase", "Tesseract OCR"],
+    tech: ["Python", "FastAPI", "React.js", "PostgreSQL", "Supabase", "Docker"],
   },
   {
     organization: "EDUGENE Technologies",
@@ -528,17 +545,17 @@ export const internshipsList = [
     duration: "June 2024 – August 2024",
     type: "Internship",
     skills: [
-      "Data Preprocessing & Feature Engineering",
-      "Predictive Classification Modeling",
-      "Hyperparameter Tuning",
-      "Pipeline Reliability",
+      "Preprocessing and imputation across high-dimensional production datasets",
+      "Predictive classification models evaluated end to end",
+      "Automated hyperparameter tuning for model accuracy",
+      "Reliability hardening across the training pipeline",
     ],
     tech: ["Python", "Pandas", "Scikit-learn"],
   },
   {
     organization: "DevTown",
     role: "Full Stack Web Development Intern",
-    duration: "March 2024 – April 2024",
+    duration: "March 2024 – June 2024",
     type: "Internship",
     skills: [
       "React.js Product Feature Development",

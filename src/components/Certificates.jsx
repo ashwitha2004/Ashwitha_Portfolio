@@ -6,14 +6,11 @@ import { useCountUp } from '../hooks/useCountUp';
 const StatTile = ({ value, label }) => {
   const [count, ref] = useCountUp(value);
   return (
-    <div
-      ref={ref}
-      className="bg-black/25 backdrop-blur-sm border border-white/15 rounded-2xl px-5 py-3 min-w-[9rem] text-center transition-all duration-500 hover:border-white/40 hover:bg-black/40 hover:-translate-y-1"
-    >
-      <div className="text-white text-2xl md:text-3xl font-black leading-none mb-1 tabular-nums">
+    <div ref={ref} className="border-t border-ink pt-4 pr-8">
+      <div className="font-display text-4xl md:text-5xl leading-none mb-2 text-ink tabular-nums">
         {count}
       </div>
-      <div className="text-white/60 text-[0.65rem] font-black uppercase tracking-widest">{label}</div>
+      <div className="eyebrow text-ink-mute">{label}</div>
     </div>
   );
 };
@@ -38,10 +35,8 @@ const ArrowIcon = ({ className = '' }) => (
 
 const CertificateCard = ({ cert }) => (
   <div
-    className={`group relative flex flex-col rounded-2xl border backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_45px_rgba(0,0,0,0.35)] ${
-      cert.featured
-        ? 'bg-black/35 border-white/25 hover:border-white/50'
-        : 'bg-black/20 border-white/10 hover:border-white/30'
+    className={`group relative flex flex-col border-t pt-4 transition-colors duration-500 ${
+      cert.featured ? 'border-ink hover:border-accent' : 'border-rule hover:border-accent'
     }`}
   >
     {/* Whole card body opens the real certificate file */}
@@ -49,25 +44,25 @@ const CertificateCard = ({ cert }) => (
       href={cert.file}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex-1 p-5 flex items-start gap-4 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+      className="flex-1 flex items-start gap-3.5 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
       aria-label={`Open certificate: ${cert.name}, issued by ${cert.issuer}`}
     >
-      <span className="text-2xl mt-0.5 shrink-0 group-hover:scale-110 transition-transform duration-300">
+      <span className="text-lg mt-0.5 shrink-0 grayscale-[40%] transition-all duration-300 group-hover:grayscale-0">
         {cert.icon}
       </span>
 
       <div className="min-w-0">
-        <h3 className="text-white font-bold text-sm md:text-[0.95rem] leading-snug mb-1.5">
+        <h3 className="text-ink font-semibold text-[0.92rem] leading-snug mb-1.5">
           {cert.name}
         </h3>
-        <p className="text-white/55 text-[0.7rem] font-bold uppercase tracking-wider mb-2 truncate">
+        <p className="text-ink-soft text-[0.72rem] font-medium tracking-wide mb-2">
           {cert.issuer}
         </p>
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-white/40 text-[0.68rem] font-mono font-bold tracking-wide">
+        <div className="flex items-center gap-3 flex-wrap">
+          <span className="text-ink-mute text-[0.68rem] font-mono tracking-wide">
             {cert.date}
           </span>
-          <span className="inline-flex items-center gap-1 text-white/70 text-[0.68rem] font-bold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span className="inline-flex items-center gap-1 text-accent text-[0.68rem] font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <DocIcon />
             View
           </span>
@@ -81,7 +76,7 @@ const CertificateCard = ({ cert }) => (
         href={cert.verifyUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mx-5 mb-4 inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-300/40 bg-emerald-400/15 px-2.5 py-1 text-[0.65rem] font-black uppercase tracking-wider text-emerald-100 transition-all duration-300 hover:bg-emerald-400/30 hover:border-emerald-300/70"
+        className="mt-3 inline-flex items-center gap-1.5 self-start border border-accent/40 px-2.5 py-1 text-[0.63rem] font-bold uppercase tracking-wider text-accent transition-colors duration-300 hover:bg-accent hover:text-paper"
       >
         <VerifiedIcon />
         Verify
@@ -121,28 +116,26 @@ const Certificates = () => {
       : certificatesList.filter((c) => c.category === category).length;
 
   return (
-    <section id="certificates" className="bg-[#ff2a2a] pt-20 pb-28 px-6 md:px-12 w-full relative overflow-hidden font-sans">
+    <section id="certificates" className="bg-paper pt-24 pb-24 px-6 md:px-12 w-full relative font-sans border-b border-rule">
 
-      {/* Torn paper divider at top (transition from dark Projects section) */}
-      <div className="absolute top-0 left-0 w-full pointer-events-none z-10 transform -translate-y-[1px] rotate-180">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="w-full h-12 md:h-20 fill-[#0a0a0a]">
-          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.62,189.5,99.8,242.79,81.82,282.88,63.6,321.39,56.44Z"></path>
-        </svg>
-      </div>
+      <div className="max-w-6xl mx-auto relative">
+        <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
+          <span className="eyebrow text-ink-mute whitespace-nowrap">06 — Credentials</span>
+          <span className="h-px flex-1 bg-rule" />
+        </div>
 
-      <div className="max-w-6xl mx-auto relative z-20">
         {/* Header */}
-        <div data-aos="fade-up" className="mb-10 md:mb-12 text-center">
-          <h2 className="text-4xl md:text-5xl font-black text-black mb-4 tracking-tight">
+        <div data-aos="fade-up" className="mb-14 max-w-3xl">
+          <h2 className="font-display text-4xl md:text-6xl text-ink leading-[1.05] mb-6">
             {certificates.heading}
           </h2>
-          <p className="text-red-50 text-base md:text-lg font-semibold max-w-2xl mx-auto">
+          <p className="text-ink-soft text-base md:text-lg leading-relaxed max-w-2xl">
             {certificates.subheading}
           </p>
         </div>
 
         {/* Credential stats */}
-        <div data-aos="fade-up" data-aos-delay="100" className="flex flex-wrap justify-center gap-3 md:gap-4 mb-10">
+        <div data-aos="fade-up" data-aos-delay="100" className="grid grid-cols-3 gap-6 md:gap-10 mb-14 max-w-2xl">
           {[
             { value: stats.total, label: 'Certifications' },
             { value: stats.issuers, label: 'Issuing Bodies' },
@@ -153,7 +146,7 @@ const Certificates = () => {
         </div>
 
         {/* Category filter */}
-        <div data-aos="fade-up" data-aos-delay="150" className="flex flex-wrap justify-center gap-2 md:gap-3 mb-10">
+        <div data-aos="fade-up" data-aos-delay="150" className="flex flex-wrap gap-x-7 gap-y-3 mb-12 border-b border-rule pb-5">
           {certificateCategories.map((category) => {
             const isActive = category === activeCategory;
             return (
@@ -162,23 +155,26 @@ const Certificates = () => {
                 type="button"
                 onClick={() => setActiveCategory(category)}
                 aria-pressed={isActive}
-                className={`px-4 py-2 rounded-full text-xs md:text-sm font-black tracking-wide transition-all duration-300 border ${
-                  isActive
-                    ? 'bg-white text-black border-white shadow-[0_8px_25px_rgba(0,0,0,0.25)] scale-105'
-                    : 'bg-black/20 text-white/80 border-white/20 hover:bg-black/35 hover:text-white hover:border-white/40'
+                className={`group text-[0.82rem] font-semibold tracking-wide transition-colors duration-300 ${
+                  isActive ? 'text-accent' : 'text-ink-mute hover:text-ink'
                 }`}
               >
                 {category}
-                <span className={`ml-2 text-[0.65rem] font-mono ${isActive ? 'text-black/50' : 'text-white/40'}`}>
+                <span className="ml-1.5 text-[0.65rem] font-mono align-super">
                   {countFor(category)}
                 </span>
+                <span
+                  className={`block h-px mt-1.5 transition-all duration-300 ${
+                    isActive ? 'bg-accent' : 'bg-transparent'
+                  }`}
+                />
               </button>
             );
           })}
         </div>
 
         {/* Certificate grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 mb-16">
           {visibleCerts.map((cert, index) => (
             <div
               key={cert.file}
@@ -196,23 +192,12 @@ const Certificates = () => {
             href={certificates.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-8 py-3.5 rounded-full bg-white text-black font-bold text-base hover:bg-gray-100 hover:scale-105 hover:shadow-[0_10px_30px_rgba(0,0,0,0.2)] transition-all duration-300 group"
+            className="group flex items-center gap-3 border-b border-ink pb-2 font-display text-2xl text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
           >
-            <svg className="w-5 h-5 text-[#ff2a2a]" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-            </svg>
             See them on LinkedIn
-            <ArrowIcon className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+            <ArrowIcon className="w-4 h-4 transform transition-transform group-hover:translate-x-1" />
           </a>
         </div>
-      </div>
-
-      {/* Decorative stars (matching About section) */}
-      <div className="absolute top-16 left-6 md:left-16 text-black opacity-20 animate-pulse pointer-events-none">
-        <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>
-      </div>
-      <div className="absolute bottom-20 right-8 md:right-24 text-black opacity-20 animate-pulse pointer-events-none" style={{ animationDelay: '1.5s' }}>
-        <svg className="w-14 h-14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z"/></svg>
       </div>
     </section>
   );
