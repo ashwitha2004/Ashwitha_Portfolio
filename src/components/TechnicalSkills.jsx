@@ -36,7 +36,7 @@ const TechnicalSkills = () => {
       <div className="max-w-6xl mx-auto">
 
         <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
-          <span className="eyebrow text-ink-mute whitespace-nowrap">02 — Technical stack</span>
+          <span className="eyebrow text-ink-mute whitespace-nowrap">03 — Technical stack</span>
           <span className="h-px flex-1 bg-rule" />
         </div>
 

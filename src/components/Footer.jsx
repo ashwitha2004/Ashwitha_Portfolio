@@ -1,4 +1,4 @@
-﻿import { personalInfo, socialLinks, footerContent } from '../data/portfolioData';
+import { personalInfo, socialLinks, footerContent } from '../data/portfolioData';
 
 const Footer = () => {
   return (
@@ -18,7 +18,7 @@ const Footer = () => {
         </div>
         
         <div className="flex flex-col gap-1 md:items-end">
-          <p>Available for opportunities</p>
+          <p>Available for freelance projects</p>
           <p>{new Date().getFullYear()}</p>
         </div>
       </div>

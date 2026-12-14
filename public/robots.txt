@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashwitha-portfolio-blue.vercel.app/sitemap.xml

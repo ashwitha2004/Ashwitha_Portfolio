@@ -120,7 +120,7 @@ const Projects = () => {
 
         {/* Header */}
         <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
-          <span className="eyebrow text-paper/40 whitespace-nowrap">04 — {sectionCopy.projects.badge}</span>
+          <span className="eyebrow text-paper/40 whitespace-nowrap">05 — {sectionCopy.projects.badge}</span>
           <span className="h-px flex-1 bg-rule-dark" />
         </div>
 

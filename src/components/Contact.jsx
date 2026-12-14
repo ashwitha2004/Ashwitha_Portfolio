@@ -26,6 +26,9 @@ const Contact = () => {
     const lastName = form.querySelector('#lastName')?.value || '';
     const email = form.querySelector('#email')?.value || '';
     const message = form.querySelector('#message')?.value || '';
+    const projectType = form.querySelector('#projectType')?.value || 'Not specified';
+    const budget = form.querySelector('#budget')?.value || 'Not specified';
+    const timeline = form.querySelector('#timeline')?.value || 'Not specified';
 
     // Validate inputs
     if (!firstName.trim() || !email.trim() || !message.trim()) {
@@ -45,7 +48,7 @@ const Contact = () => {
 
     if (!isConfigured) {
       // EmailJS not configured — fallback to prefilled mailto
-      const mailtoLink = `mailto:${personalInfo.emails.primary}?subject=Portfolio Contact from ${firstName} ${lastName}&body=${encodeURIComponent(`From: ${firstName} ${lastName}\nEmail: ${email}\n\n${message}`)}`;
+      const mailtoLink = `mailto:${personalInfo.emails.primary}?subject=${encodeURIComponent(`Project inquiry: ${projectType} — ${firstName} ${lastName}`)}&body=${encodeURIComponent(`From: ${firstName} ${lastName}\nEmail: ${email}\nProject type: ${projectType}\nBudget: ${budget}\nTimeline: ${timeline}\n\n${message}`)}`;
       window.open(mailtoLink, '_blank');
       setStatus('success');
       formRef.current.reset();
@@ -92,7 +95,7 @@ const Contact = () => {
         >
           <div className="flex flex-col sm:flex-row justify-between items-start gap-8 mb-14 border-b border-rule-dark pb-6">
             <div className="eyebrow text-paper/45">
-              08 — Contact
+              09 — Start a project
             </div>
             {/* LinkedIn Quick Link */}
             <a
@@ -147,12 +150,38 @@ const Contact = () => {
                   <textarea 
                     id="message" 
                     name="message"
-                    placeholder="Type your message here" 
+                    placeholder="Tell me about your idea — what it should do and who it is for" 
                     required
                     className="w-full h-full min-h-[120px] bg-transparent border-b border-paper/25 pb-3 text-lg focus:outline-none focus:border-accent-lt transition-colors placeholder-paper/45 font-normal resize-none rounded-none"
                   ></textarea>
                 </div>
               </div>
+            </div>
+
+            {/* Project details — helps me reply with a useful answer, not a questionnaire */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 w-full">
+              <select id="projectType" name="project_type" defaultValue="" className="w-full bg-transparent border-b border-paper/25 pb-3 text-base focus:outline-none focus:border-accent-lt transition-colors text-paper/80 rounded-none cursor-pointer">
+                <option value="" className="text-ink">What do you need?</option>
+                <option className="text-ink">AI chatbot over my documents (RAG)</option>
+                <option className="text-ink">SaaS / web-app MVP</option>
+                <option className="text-ink">Secure document workflow</option>
+                <option className="text-ink">Something else</option>
+              </select>
+              <select id="budget" name="budget" defaultValue="" className="w-full bg-transparent border-b border-paper/25 pb-3 text-base focus:outline-none focus:border-accent-lt transition-colors text-paper/80 rounded-none cursor-pointer">
+                <option value="" className="text-ink">Budget range (optional)</option>
+                <option className="text-ink">Under $500</option>
+                <option className="text-ink">$500 – $1,500</option>
+                <option className="text-ink">$1,500 – $5,000</option>
+                <option className="text-ink">$5,000+</option>
+                <option className="text-ink">Not sure yet</option>
+              </select>
+              <select id="timeline" name="timeline" defaultValue="" className="w-full bg-transparent border-b border-paper/25 pb-3 text-base focus:outline-none focus:border-accent-lt transition-colors text-paper/80 rounded-none cursor-pointer">
+                <option value="" className="text-ink">Timeline (optional)</option>
+                <option className="text-ink">As soon as possible</option>
+                <option className="text-ink">Within a month</option>
+                <option className="text-ink">1–3 months</option>
+                <option className="text-ink">Just exploring</option>
+              </select>
             </div>
 
             {/* Bottom Section */}
@@ -173,11 +202,11 @@ const Contact = () => {
               {/* Right text & button */}
               <div className="flex-1 flex flex-col gap-8 text-xs text-paper/60">
                 <p className="leading-relaxed max-w-[400px]">
-                  Your message will be sent directly to my inbox. I typically respond within 24-48 hours.
+                  Tell me what you want to build. I will reply within 24–48 hours with questions or a rough plan — no obligation.
                 </p>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
                   <p className="max-w-[250px] leading-relaxed">
-                    For urgent inquiries, reach me at <a href={`mailto:${personalInfo.emails.primary}`} className="underline underline-offset-4 hover:text-paper transition-colors">{personalInfo.emails.primary}</a>
+                    Prefer email? Write to <a href={`mailto:${personalInfo.emails.primary}`} className="underline underline-offset-4 hover:text-paper transition-colors">{personalInfo.emails.primary}</a>
                   </p>
                   
                   <button 
@@ -209,7 +238,7 @@ const Contact = () => {
                       <span className="flex items-center gap-2">
                         Failed — Try Again
                       </span>
-                    ) : 'Send Message'}
+                    ) : 'Send Project Inquiry'}
                     
                     {status === 'idle' && (
                       <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

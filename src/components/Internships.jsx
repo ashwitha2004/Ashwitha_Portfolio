@@ -48,7 +48,7 @@ const Internships = () => {
       <div className="max-w-6xl mx-auto">
 
         <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
-          <span className="eyebrow text-ink-mute whitespace-nowrap">05 — Experience</span>
+          <span className="eyebrow text-ink-mute whitespace-nowrap">06 — Experience</span>
           <span className="h-px flex-1 bg-rule" />
         </div>
 

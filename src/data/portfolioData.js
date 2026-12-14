@@ -16,7 +16,7 @@ export const personalInfo = {
     secondary: "ashwithareddykavvam39@gmail.com",
   },
   summary:
-    "Software engineer who ships across the whole stack — secure API backends in Python and FastAPI, production React and Next.js interfaces, and Generative AI systems from RAG pipelines to multi-agent architectures. Currently working full-time at a startup on secure document and AI systems, alongside six shipped personal projects spanning payments, real-time platforms, document intelligence and LLM orchestration.",
+    "Software engineer who ships across the whole stack — secure API backends in Python and FastAPI, production React and Next.js interfaces, and Generative AI systems from RAG pipelines to multi-agent architectures. Currently working full-time at a startup on secure document and AI systems, alongside seven shipped personal projects spanning payments, real-time platforms, document intelligence and LLM orchestration.",
   resumeUrl: "/Kavvam_Ashwitha_Resume.pdf",
 };
 
@@ -36,18 +36,15 @@ export const heroContent = {
     "Turning ideas into shipped software",
   ],
   subtitle:
-    "I build the unglamorous parts that make software actually work — retrieval that returns the right chunk, APIs that survive real traffic, payment flows that reconcile, and interfaces nobody needs a manual for. Backend, frontend, and the AI layer in between.",
-  ctaPrimary: { text: "View My Work", href: "#projects" },
-  ctaSecondary: {
-    text: "Contact Me",
-    href: "mailto:ashwithareddykavvam39@gmail.com?subject=Hiring Inquiry – Portfolio&body=Hello Ashwitha,%0D%0A%0D%0AI came across your portfolio and would like to discuss an opportunity with you.%0D%0A%0D%0ALooking forward to hearing from you.%0D%0ABest Regards,",
-  },
+    "I help startups and small businesses turn an idea into a working product — AI chatbots over your own documents, SaaS MVPs and secure web apps, built end to end with Python, FastAPI and React.",
+  ctaPrimary: { text: "Start a Project", href: "#contact" },
+  ctaSecondary: { text: "View My Work", href: "#projects" },
   ctaResume: { text: "Download Resume", href: "/Kavvam_Ashwitha_Resume.pdf" },
 };
 
 export const aboutContent = {
   heading: "Hello!",
-  bio: `I'm <span class="font-display text-ink">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. I work end to end: designing the data model, writing the API, wiring the AI layer, then building the interface that makes all of it usable. Currently I'm doing that full-time at a startup, on secure document and AI systems.<br/><br/>Outside work I've built and shipped six of my own projects — payments, real-time platforms, retrieval systems that cite their sources rather than inventing them. The thread through all of it is that I'd rather ship something that holds up under real traffic than something that only demos well.`,
+  bio: `I'm <span class="font-display text-ink">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. I work end to end: designing the data model, writing the API, wiring the AI layer, then building the interface that makes all of it usable. Currently I'm doing that full-time at a startup, on secure document and AI systems.<br/><br/>Outside work I've built and shipped seven of my own projects — payments, real-time platforms, retrieval systems that cite their sources rather than inventing them. The thread through all of it is that I'd rather ship something that holds up under real traffic than something that only demos well.`,
   techStack: ["Python", "FastAPI", "React & Next.js"],
 };
 
@@ -98,7 +95,7 @@ export const sectionCopy = {
     heading: "Things I built",
     headingBreak: "and shipped",
     description:
-      "Six shipped systems — secure infrastructure, RAG pipelines, real-time platforms, payments and automation. Four have live demos you can open right now.",
+      "Seven shipped projects — secure infrastructure, RAG pipelines, real-time platforms, payments, automation and front-end craft. Five have live demos you can open right now.",
   },
   experience: {
     heading: "Where I've shipped",
@@ -110,6 +107,49 @@ export const sectionCopy = {
     description:
       "The traits that show up in code review and standups, not just on a résumé.",
   },
+};
+
+// ============================================================
+// Services — what clients can hire me for. Keep to work backed by
+// shipped projects below; do not add offerings without proof.
+// ============================================================
+export const servicesOffer = {
+  badge: "What I build",
+  heading: "Three things I can take from idea to a working product",
+  description:
+    "I focus on a small set of services I have already shipped, rather than offering everything. If your project fits one of these, I can start with a short scoping conversation.",
+  cta: { text: "Discuss your idea", href: "#contact" },
+  items: [
+    {
+      number: "01",
+      title: "AI chatbot over your documents (RAG)",
+      forWho: "For teams with PDFs, manuals or knowledge bases people keep asking questions about.",
+      text: "A retrieval-augmented chatbot that answers only from your content and cites the source document and page, so answers can be checked instead of trusted blindly.",
+      deliverables: ["Document ingestion and search index", "Chat interface with source citations", "FastAPI backend and deployment"],
+      proof: { label: "See MedAssist — Medical RAG Chatbot", href: "#projects" },
+    },
+    {
+      number: "02",
+      title: "SaaS & web-app MVPs",
+      forWho: "For founders who need a working first version — logins, dashboards, payments — to put in front of users.",
+      text: "A full-stack app with authentication, role-based access, an admin dashboard and a database, built in React with a Python or Node backend and deployed live.",
+      deliverables: ["React front end and REST API", "Auth, roles, admin panel", "PostgreSQL / Supabase / MongoDB, deployed"],
+      proof: { label: "See the Learning Management System", href: "#projects" },
+    },
+    {
+      number: "03",
+      title: "Secure document & verification workflows",
+      forWho: "For businesses that store, share or verify sensitive files and need access control.",
+      text: "Upload, OCR, verification and controlled-sharing pipelines — expiring links, OTP checks and access rules — with the audit trail that makes them trustworthy.",
+      deliverables: ["OCR / metadata extraction pipeline", "Secure sharing with expiry and OTP", "Admin review dashboard"],
+      proof: { label: "See PINIT Vault & DNA", href: "#projects" },
+    },
+  ],
+  howWeStart: [
+    "Send a short description of your idea.",
+    "We talk for 20–30 minutes to scope it.",
+    "You get a clear plan, timeline and quote before any work begins.",
+  ],
 };
 
 // Technical Skills Data
@@ -279,6 +319,20 @@ export const projects = [
     links: {
       github: "https://github.com/ashwitha2004/Ash-y-sazon-website",
       demo: "https://ash-y-sazon-website.vercel.app/",
+    },
+    isFlagship: false,
+  },
+  {
+    id: "zomato-landing-page",
+    number: "07",
+    badge: null,
+    title: "Zomato Landing Page — Front-end Concept",
+    description:
+      "A responsive, accessible food-discovery landing page built with semantic HTML, modern CSS and vanilla JavaScript — no frameworks or build step. Features a sticky glass navbar with mobile menu, a hero search bar with quick-search chips, a remembered dark/light theme that respects system preference, scroll-reveal animations via IntersectionObserver (disabled for reduced-motion users), and an app-link form with live email/phone validation. Accessibility-first with semantic landmarks, a skip link and ARIA labels. A design practice project, not affiliated with Zomato.",
+    techTags: ["HTML5", "CSS3 Grid & Flexbox", "JavaScript (ES6+)", "IntersectionObserver", "Responsive Design", "Vercel"],
+    links: {
+      github: "https://github.com/ashwitha2004/ZOMATO-landing-page",
+      demo: "https://zomato-landing-page-eight-bice.vercel.app",
     },
     isFlagship: false,
   },

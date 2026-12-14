@@ -120,7 +120,7 @@ const Certificates = () => {
 
       <div className="max-w-6xl mx-auto relative">
         <div data-aos="fade-up" className="mb-14 flex items-center gap-5">
-          <span className="eyebrow text-ink-mute whitespace-nowrap">06 — Credentials</span>
+          <span className="eyebrow text-ink-mute whitespace-nowrap">07 — Credentials</span>
           <span className="h-px flex-1 bg-rule" />
         </div>
 

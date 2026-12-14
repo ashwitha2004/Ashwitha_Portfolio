@@ -32,6 +32,7 @@ const ICONS = {
 const SECTIONS = [
   { id: 'home', label: 'Home', keywords: 'top hero intro start' },
   { id: 'about', label: 'About', keywords: 'bio background who story' },
+  { id: 'services', label: 'Services', keywords: 'hire freelance build rag chatbot saas mvp what i do offer' },
   { id: 'skills', label: 'Technical Skills', keywords: 'tech stack languages tools python react' },
   { id: 'process', label: 'How I Work', keywords: 'process approach method research design develop deploy' },
   { id: 'projects', label: 'Projects', keywords: 'work portfolio builds apps case studies' },

@@ -18,9 +18,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Contact'];
-
-  const hireMeMailto = `mailto:${personalInfo.emails.primary}?subject=Hiring Inquiry – Portfolio&body=Hello ${personalInfo.name},%0D%0A%0D%0AI came across your portfolio and would like to discuss an opportunity with you.%0D%0A%0D%0ALooking forward to hearing from you.%0D%0ABest Regards,`;
+  const navLinks = ['Home', 'About', 'Services', 'Projects', 'Contact'];
 
   // Over the hero photo the bar is transparent with light type; once scrolled
   // onto paper it becomes an opaque paper bar with ink type.
@@ -72,14 +70,14 @@ const Navbar = () => {
         {/* CTA */}
         <div className="hidden md:block">
           <a
-            href={hireMeMailto}
+            href="#contact"
             className={`px-5 py-2 text-[0.82rem] font-semibold tracking-wide border transition-all duration-300 ${
               onPaper
                 ? 'border-ink text-ink hover:bg-ink hover:text-paper'
                 : 'border-paper/60 text-paper hover:bg-paper hover:text-ink'
             }`}
           >
-            Get in touch
+            Start a Project
           </a>
         </div>
 
@@ -120,11 +118,11 @@ const Navbar = () => {
             </a>
           ))}
           <a
-            href={hireMeMailto}
+            href="#contact"
             onClick={() => setIsOpen(false)}
             className="mt-6 border border-paper px-6 py-3 text-center text-sm font-semibold tracking-wide text-paper"
           >
-            Get in touch
+            Start a Project
           </a>
         </div>
       </div>
