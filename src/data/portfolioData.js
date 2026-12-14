@@ -16,7 +16,7 @@ export const personalInfo = {
     secondary: "ashwithareddykavvam39@gmail.com",
   },
   summary:
-    "Software engineer who ships across the whole stack — secure API backends in Python and FastAPI, production React and Next.js interfaces, and Generative AI systems from RAG pipelines to multi-agent architectures. Currently working full-time at a startup on secure document and AI systems, alongside seven shipped personal projects spanning payments, real-time platforms, document intelligence and LLM orchestration.",
+    "Software engineer who ships across the whole stack — secure API backends in Python and FastAPI, production React and Next.js interfaces, and Generative AI systems from RAG pipelines to multi-agent architectures. Currently working full-time at a startup on secure document and AI systems, alongside six shipped personal projects spanning payments, real-time platforms, document intelligence and LLM orchestration.",
   resumeUrl: "/Kavvam_Ashwitha_Resume.pdf",
 };
 
@@ -44,7 +44,7 @@ export const heroContent = {
 
 export const aboutContent = {
   heading: "Hello!",
-  bio: `I'm <span class="font-display text-ink">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. I work end to end: designing the data model, writing the API, wiring the AI layer, then building the interface that makes all of it usable. Currently I'm doing that full-time at a startup, on secure document and AI systems.<br/><br/>Outside work I've built and shipped seven of my own projects — payments, real-time platforms, retrieval systems that cite their sources rather than inventing them. The thread through all of it is that I'd rather ship something that holds up under real traffic than something that only demos well.`,
+  bio: `I'm <span class="font-display text-ink">Kavvam Ashwitha</span> — a software engineer in Hyderabad who likes the hard middle of a problem. I work end to end: designing the data model, writing the API, wiring the AI layer, then building the interface that makes all of it usable. Currently I'm doing that full-time at a startup, on secure document and AI systems.<br/><br/>Outside work I've built and shipped six of my own projects — payments, real-time platforms, retrieval systems that cite their sources rather than inventing them. The thread through all of it is that I'd rather ship something that holds up under real traffic than something that only demos well.`,
   techStack: ["Python", "FastAPI", "React & Next.js"],
 };
 
@@ -95,7 +95,7 @@ export const sectionCopy = {
     heading: "Things I built",
     headingBreak: "and shipped",
     description:
-      "Seven shipped projects — secure infrastructure, RAG pipelines, real-time platforms, payments, automation and front-end craft. Five have live demos you can open right now.",
+      "Six shipped projects — secure infrastructure, RAG pipelines, real-time platforms, payments, automation and front-end craft. Five have live demos you can open right now.",
   },
   experience: {
     heading: "Where I've shipped",
@@ -142,7 +142,7 @@ export const servicesOffer = {
       forWho: "For businesses that store, share or verify sensitive files and need access control.",
       text: "Upload, OCR, verification and controlled-sharing pipelines — expiring links, OTP checks and access rules — with the audit trail that makes them trustworthy.",
       deliverables: ["OCR / metadata extraction pipeline", "Secure sharing with expiry and OTP", "Admin review dashboard"],
-      proof: { label: "See PINIT Vault & DNA", href: "#projects" },
+      proof: { label: "See my work experience", href: "#experience" },
     },
   ],
   howWeStart: [
@@ -239,22 +239,8 @@ export const softSkillsList = [
 
 export const projects = [
   {
-    id: "pinit-vault-dna",
-    number: "01",
-    badge: "🚀 Flagship Project",
-    title: "PINIT Vault & DNA",
-    description:
-      "A secure asset registry and forensic infrastructure platform. Engineered a digital identity pipeline running 10 verification layers with cryptographic dual-hashing, asynchronous workers combining Apache Tika and Tesseract OCR for rich-metadata extraction, and a full-stack sharing layer with link expiration, OTP verification, IP prefix routing, country access blocks, and automated privacy masking.",
-    techTags: ["Node.js", "Express", "React.js", "Supabase", "Apache Tika", "Tesseract OCR", "Cryptographic Hashing"],
-    links: {
-      github: "https://github.com/ashwitha2004/",
-      demo: null,
-    },
-    isFlagship: true,
-  },
-  {
     id: "medassist-medical-rag",
-    number: "02",
+    number: "01",
     badge: "🔬 Live Demo",
     title: "MedAssist — Medical RAG Chatbot",
     description:
@@ -269,7 +255,7 @@ export const projects = [
   },
   {
     id: "job-application-automation-platform",
-    number: "03",
+    number: "02",
     badge: null,
     title: "AI Job Application Automation Platform",
     description:
@@ -283,7 +269,7 @@ export const projects = [
   },
   {
     id: "genai-placement-management-system",
-    number: "04",
+    number: "03",
     badge: null,
     title: "GenAI Placement Management System",
     description:
@@ -297,7 +283,7 @@ export const projects = [
   },
   {
     id: "learning-management-system",
-    number: "05",
+    number: "04",
     badge: null,
     title: "Learning Management System",
     description:
@@ -311,7 +297,7 @@ export const projects = [
   },
   {
     id: "ash-y-sazon-restaurant",
-    number: "06",
+    number: "05",
     badge: null,
     title: "ASH y SAZÓN — Restaurant Website",
     description:
@@ -325,7 +311,7 @@ export const projects = [
   },
   {
     id: "zomato-landing-page",
-    number: "07",
+    number: "06",
     badge: null,
     title: "Zomato Landing Page — Front-end Concept",
     description:
@@ -582,7 +568,7 @@ export const education = {
 // Work Experience Data
 export const internshipsList = [
   {
-    organization: "TCT Projects (The Career Tech)",
+    organization: "PinitHub",
     role: "AI Full Stack Developer",
     duration: "January 9, 2026 – Present",
     type: "Full-Time",
