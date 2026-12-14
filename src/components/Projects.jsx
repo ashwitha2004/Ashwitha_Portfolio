@@ -66,6 +66,16 @@ const ProjectCard = ({ project, aosDelay }) => (
           </a>
         )}
 
+        {/* Case study */}
+        {project.links.caseStudy && (
+          <a
+            href={project.links.caseStudy}
+            className="flex items-center gap-2 border border-accent-lt px-5 py-2.5 text-[0.78rem] font-semibold tracking-wide text-accent-lt hover:bg-accent-lt hover:text-ink transition-colors duration-300"
+          >
+            Read Case Study →
+          </a>
+        )}
+
         {/* Live Demo (single) */}
         {project.links.demo !== undefined && (
           <a 

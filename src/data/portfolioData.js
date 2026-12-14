@@ -263,6 +263,7 @@ export const projects = [
     links: {
       github: "https://github.com/ashwitha2004/medical-rag-chatbot",
       demo: "https://medical-rag-chatbot-khlrsjhnxdz5g2qfknn8af.streamlit.app",
+      caseStudy: "/case-studies/medassist/",
     },
     isFlagship: false,
   },

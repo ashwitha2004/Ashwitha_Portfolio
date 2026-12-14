@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Case Study: MedAssist — Medical RAG Chatbot with Cited Answers | Kavvam Ashwitha</title>
+  <meta name="description" content="How I built MedAssist, a retrieval-augmented chatbot that answers medical questions from reference PDFs and cites the document and page for every answer. LangChain, FAISS, Groq, Streamlit." />
+  <link rel="canonical" href="https://ashwitha-portfolio-blue.vercel.app/case-studies/medassist/" />
+  <meta property="og:title" content="Case Study: MedAssist — a RAG chatbot that cites its sources" />
+  <meta property="og:description" content="Problem, architecture, decisions and limits of a retrieval-augmented medical Q&A chatbot built with LangChain, FAISS and Groq." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://ashwitha-portfolio-blue.vercel.app/case-studies/medassist/" />
+  <meta property="og:image" content="https://ashwitha-portfolio-blue.vercel.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Case Study: MedAssist — Medical RAG Chatbot with Cited Answers",
+    "author": { "@type": "Person", "name": "Kavvam Ashwitha", "url": "https://ashwitha-portfolio-blue.vercel.app/" },
+    "mainEntityOfPage": "https://ashwitha-portfolio-blue.vercel.app/case-studies/medassist/",
+    "about": ["Retrieval-Augmented Generation", "LangChain", "FAISS", "Streamlit"]
+  }
+  </script>
+
+  <style>
+    :root { --paper:#fff; --alt:#f4f6f8; --ink:#0d1117; --soft:#3d4551; --mute:#67717f; --accent:#1b4fd8; --rule:#e3e7ec; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--soft); background:var(--paper); line-height:1.75; -webkit-font-smoothing:antialiased; }
+    a { color:var(--accent); }
+    .wrap { max-width:820px; margin:0 auto; padding:0 24px; }
+    header.top { border-bottom:1px solid var(--rule); }
+    header.top .wrap { display:flex; justify-content:space-between; align-items:center; padding-top:18px; padding-bottom:18px; }
+    header.top a { text-decoration:none; font-size:.85rem; font-weight:600; color:var(--ink); }
+    .brand { font-family:'Instrument Serif',Georgia,serif; font-size:1.5rem; }
+    .eyebrow { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:600; }
+    h1,h2,h3 { font-family:'Instrument Serif',Georgia,serif; color:var(--ink); font-weight:400; line-height:1.1; }
+    h1 { font-size:clamp(2.4rem,6vw,3.8rem); margin:.5rem 0 1rem; }
+    h2 { font-size:2rem; margin:3.2rem 0 .8rem; }
+    h3 { font-size:1.35rem; margin:1.8rem 0 .4rem; }
+    .lede { font-size:1.15rem; color:var(--soft); max-width:640px; }
+    .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); margin:2rem 0; }
+    .facts div { background:var(--paper); padding:14px 16px; }
+    .facts b { display:block; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:4px; }
+    .facts span { color:var(--ink); font-size:.92rem; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; margin:1.4rem 0 0; }
+    .btn { display:inline-block; padding:11px 22px; font-size:.84rem; font-weight:600; text-decoration:none; border:1px solid var(--ink); color:var(--ink); }
+    .btn.primary { background:var(--ink); color:#fff; }
+    .btn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+    ul { padding-left:1.1rem; } li { margin:.35rem 0; }
+    figure { margin:1.6rem 0; }
+    .flow { display:flex; flex-direction:column; gap:0; border:1px solid var(--rule); }
+    .flow .row { padding:14px 18px; border-bottom:1px solid var(--rule); display:flex; gap:16px; }
+    .flow .row:last-child { border-bottom:0; }
+    .flow .row b { color:var(--ink); min-width:150px; }
+    .flow .row.alt { background:var(--alt); }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; margin:1rem 0; }
+    th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { color:var(--ink); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; }
+    .note { background:var(--alt); border-left:3px solid var(--accent); padding:14px 18px; margin:1.6rem 0; font-size:.95rem; }
+    .cta { margin:4rem 0 0; padding:3rem 0; border-top:1px solid var(--rule); text-align:left; }
+    footer { border-top:1px solid var(--rule); padding:24px 0; font-size:.8rem; color:var(--mute); }
+    @media (max-width:560px){ .flow .row{flex-direction:column; gap:2px;} }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">Ashwitha.</a>
+      <a href="/#projects">&larr; All projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="eyebrow" style="margin-top:3rem">Case study &middot; AI / RAG</p>
+    <h1>MedAssist: a medical chatbot that shows its sources</h1>
+    <p class="lede">A retrieval-augmented chatbot that answers questions from reference PDFs and cites the file and page behind every answer, so a reader can check a claim instead of trusting it.</p>
+
+    <div class="facts">
+      <div><b>Type</b><span>Personal project, built end to end by me</span></div>
+      <div><b>Stack</b><span>Python, LangChain, FAISS, Groq (Llama 3.3), Streamlit</span></div>
+      <div><b>Deployed</b><span>Streamlit Community Cloud</span></div>
+      <div><b>Relevant for</b><span>Chatbots over a company's own documents</span></div>
+    </div>
+
+    <div class="btns">
+      <a class="btn primary" href="https://medical-rag-chatbot-khlrsjhnxdz5g2qfknn8af.streamlit.app" target="_blank" rel="noopener noreferrer">Open live demo</a>
+      <a class="btn" href="https://github.com/ashwitha2004/medical-rag-chatbot" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+    </div>
+    <p style="font-size:.85rem;color:var(--mute);margin-top:.8rem">The first question after the app wakes up can take a while while the embedding model loads; later answers are much quicker.</p>
+
+    <h2>The problem</h2>
+    <p>A general-purpose language model answers from whatever it memorised in training. It can't tell you where a statement came from, and it will sometimes state invented details with full confidence. In medicine, and in any business where answers must be checked (policies, contracts, manuals), that is a poor fit.</p>
+    <p>The question I set out to answer: <em>can a chatbot answer only from a trusted set of documents, and show exactly where each answer came from?</em></p>
+
+    <h2>The solution</h2>
+    <p>MedAssist uses retrieval-augmented generation (RAG). Instead of asking the model to recall facts, the system first finds the most relevant passages in a document collection, then asks the model to answer using only those passages. Each answer is shown with the source file, page number and a text snippet.</p>
+    <ul>
+      <li><b>Cited answers</b> &mdash; filename, page and snippet shown for the passages used.</li>
+      <li><b>Updatable without retraining</b> &mdash; add a PDF, re-run the indexer, and the new content is searchable.</li>
+      <li><b>Adjustable at runtime</b> &mdash; retrieval depth, chain strategy (stuff / refine / map-reduce), model and temperature can be changed from the sidebar.</li>
+      <li><b>Resilient</b> &mdash; if the model provider is over capacity, the app retries with exponential backoff, then falls back to a Hugging Face endpoint if configured.</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <h3>Indexing (done once, offline)</h3>
+    <div class="flow">
+      <div class="row"><b>1. Load</b><span>PDFs in <code>data/</code> are read page by page with PyPDF.</span></div>
+      <div class="row alt"><b>2. Chunk</b><span>Text is split into 500-character chunks with 50 characters of overlap, so a sentence cut at a boundary still appears whole in one chunk.</span></div>
+      <div class="row"><b>3. Embed</b><span>Each chunk becomes a 384-dimension vector with the <code>all-MiniLM-L6-v2</code> sentence-transformer.</span></div>
+      <div class="row alt"><b>4. Store</b><span>Vectors are saved in a FAISS index that is committed to the repo, so the app works right after cloning.</span></div>
+    </div>
+    <h3>Answering (every question)</h3>
+    <div class="flow">
+      <div class="row"><b>1. Retrieve</b><span>The question is embedded and the top-k most similar chunks are fetched from FAISS.</span></div>
+      <div class="row alt"><b>2. Constrain</b><span>A prompt tells the model to answer only from those chunks.</span></div>
+      <div class="row"><b>3. Generate</b><span>A Groq-hosted Llama 3.3 70B writes the answer; retries and fallback handle provider errors.</span></div>
+      <div class="row alt"><b>4. Cite</b><span>The UI renders the answer plus source cards for the retrieved passages.</span></div>
+    </div>
+
+    <h2>Technical decisions</h2>
+    <table>
+      <tr><th>Decision</th><th>Why</th></tr>
+      <tr><td>FAISS (local) instead of a hosted vector database</td><td>No extra service or cost to run; the index ships in the repo. Fine for a document set of this size; a hosted store such as Pinecone would suit larger or frequently changing collections.</td></tr>
+      <tr><td>Small local embedding model</td><td>Runs on CPU, free, and good enough for retrieval over a focused corpus. I pinned the CPU-only PyTorch build because the default build bundles several GB of CUDA libraries that don't fit on a free hosting tier.</td></tr>
+      <tr><td>Hosted Llama on Groq</td><td>Fast responses without running a large model myself.</td></tr>
+      <tr><td>Chunk overlap</td><td>Prevents a relevant sentence being split across two chunks and lost.</td></tr>
+      <tr><td>Safety-aware prompt</td><td>The prompt is written to keep warning signs and &ldquo;see a doctor&rdquo; guidance rather than summarise them away.</td></tr>
+      <tr><td>Caching</td><td>The embedding model and index load once per session, so only the first query pays the start-up cost.</td></tr>
+    </table>
+
+    <h2>Challenges solved</h2>
+    <ul>
+      <li><b>Deployment size:</b> the default PyTorch install exceeded the free tier's disk and memory limits; switching to the CPU-only wheel fixed it.</li>
+      <li><b>Provider outages:</b> a single LLM provider returning &ldquo;over capacity&rdquo; would break every question, so I added backoff retries and a fallback model.</li>
+      <li><b>Unsupported claims:</b> constraining the model to retrieved text and showing the sources makes unsupported answers easy to spot.</li>
+    </ul>
+
+    <h2>Limits (and what I would do next)</h2>
+    <div class="note">
+      This is an educational project. It summarises reference PDFs and is <b>not medical advice</b>. Source PDFs are not included in the repository for copyright reasons; the app ships with a prebuilt index.
+    </div>
+    <ul>
+      <li>No formal evaluation yet &mdash; I haven't measured retrieval precision or answer faithfulness, so I make no accuracy claims. An evaluation set is the next step.</li>
+      <li>Planned: in-app PDF upload with incremental indexing, duplicate detection, and streaming responses.</li>
+    </ul>
+
+    <h2>What this means for your project</h2>
+    <p>The same pattern applies to any business with documents people keep asking questions about: product manuals, HR and policy handbooks, contracts, internal wikis, support articles. The medical corpus is the example; the pipeline is reusable.</p>
+
+    <div class="cta">
+      <h2 style="margin-top:0">Have documents you want people to be able to ask questions about?</h2>
+      <p>Tell me what you have and who will use it. I'll reply with questions and a rough plan, with no obligation.</p>
+      <div class="btns">
+        <a class="btn primary" href="/#contact">Start a project</a>
+        <a class="btn" href="/#projects">See other projects</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; Kavvam Ashwitha &middot; <a href="https://github.com/ashwitha2004" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://www.linkedin.com/in/kavvam-ashwitha/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+  </footer>
+</body>
+</html>
