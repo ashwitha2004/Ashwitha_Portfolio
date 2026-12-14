@@ -568,7 +568,10 @@ export const education = {
 // Work Experience Data
 export const internshipsList = [
   {
-    organization: "PinitHub",
+    organization: "PinitHUB",
+    url: "https://pinithub.com",
+    about:
+      "An early-stage startup building a trust layer for digital content — protecting photos, videos and documents, showing who opened them and where, and keeping a record you can prove.",
     role: "AI Full Stack Developer",
     duration: "January 9, 2026 – Present",
     type: "Full-Time",

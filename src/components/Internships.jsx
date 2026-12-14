@@ -16,9 +16,23 @@ const InternshipCard = ({ intern, index }) => (
     <h3 className="font-display text-2xl md:text-[1.75rem] leading-tight text-ink mb-1">
       {intern.role}
     </h3>
-    <p className="text-[0.78rem] font-semibold tracking-wide text-ink-soft mb-6">
-      {intern.organization}
+    <p className={`text-[0.78rem] font-semibold tracking-wide text-ink-soft ${intern.about ? 'mb-3' : 'mb-6'}`}>
+      {intern.url ? (
+        <a
+          href={intern.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4 decoration-1 hover:text-accent transition-colors"
+        >
+          {intern.organization} ↗
+        </a>
+      ) : (
+        intern.organization
+      )}
     </p>
+    {intern.about && (
+      <p className="text-[0.85rem] italic leading-relaxed text-ink-mute mb-6">{intern.about}</p>
+    )}
 
     <ul className="mb-7 space-y-1.5">
       {intern.skills.map((skill, i) => (
